@@ -112,7 +112,7 @@ export default function SaftClose() {
             fichas técnicas
           </p>
         </div>
-        <Link to="/" className={buttonVariants({ variant: "outline", size: "sm" })}>
+        <Link to="/inicio" className={buttonVariants({ variant: "outline", size: "sm" })}>
           Voltar
         </Link>
       </header>

@@ -103,7 +103,7 @@ export default function Login() {
       return;
     }
     await rpc("login_ok");
-    navigate("/");
+    navigate("/inicio");
   };
 
   const criar = async () => {
@@ -146,7 +146,7 @@ export default function Login() {
       return;
     }
     toast.success("Conta criada. Bem-vindo.");
-    navigate("/");
+    navigate("/inicio");
   };
 
   const onSubmit = async (e: React.FormEvent) => {

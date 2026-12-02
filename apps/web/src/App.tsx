@@ -14,7 +14,6 @@ import Landing from "@/pages/Landing";
 import Marca from "@/pages/Marca";
 import Urbs from "@/pages/Urbs";
 import Pulse from "@/pages/Pulse";
-import { useAuth } from "@/contexts/AuthContext";
 import Onboarding from "@/pages/Onboarding";
 import Availability from "@/pages/Availability";
 import Balcao from "@/pages/Balcao";
@@ -52,31 +51,30 @@ const queryClient = new QueryClient();
 // Com a constante a false, a página nem chega ao bundle.
 const Corps = __NOSTOS_CORPS__ ? lazy(() => import("@/pages/Corps")) : null;
 
-// Raiz condicionada pela sessão: anónimo vê a página da marca (a landing de
-// restaurantes passou para /rest a 13-11-2026); membro vê o Início do
-// seu perfil. owner/gestor → Dashboard; balcão → /balcao; cozinha → /ementa
-// (spec Roles 29-07). Sem redirect para owner/gestor (não parte bookmarks).
-function HomeGate() {
-  const { user, loading } = useAuth();
-  if (loading) return null;
-  if (!user) return <Marca />;
+// Raiz (02-12-2026, David): nostos.pt mostra sempre a página da marca, com ou sem
+// sessão. O Início de quem usa o Rest passa para /inicio e a entrada faz-se pelo
+// "Entrar" de /rest, como nos outros produtos. owner/gestor veem o Dashboard;
+// balcão, cozinha e consultor seguem para o ecrã do seu perfil (spec Roles 29-07).
+function Inicio() {
   return (
-    <RoleProvider>
-      <AppShell>
-        <RoleHome />
-      </AppShell>
-    </RoleProvider>
+    <ProtectedRoute>
+      <RoleProvider>
+        <AppShell>
+          <RoleHome />
+        </AppShell>
+      </RoleProvider>
+    </ProtectedRoute>
   );
 }
 
 function RoleHome() {
   const { role, isLoading } = useRole();
   const navigate = useNavigate();
-  const home = isLoading ? "/" : homeForRole(role);
+  const home = isLoading ? "/inicio" : homeForRole(role);
   useEffect(() => {
-    if (!isLoading && home !== "/") navigate(home, { replace: true });
+    if (!isLoading && home !== "/inicio") navigate(home, { replace: true });
   }, [isLoading, home, navigate]);
-  if (isLoading || home !== "/") return null;
+  if (isLoading || home !== "/inicio") return null;
   return <Dashboard />;
 }
 
@@ -123,8 +121,9 @@ export default function App() {
                 }
               />
             )}
-            {/* Raiz: página da marca para anónimos, Dashboard para membros (S4). */}
-            <Route path="/" element={<HomeGate />} />
+            {/* Raiz: sempre a página da marca. O Início dos membros está em /inicio. */}
+            <Route path="/" element={<Marca />} />
+            <Route path="/inicio" element={<Inicio />} />
             <Route path="/disponibilidade" element={<Backoffice><Availability /></Backoffice>} />
             <Route path="/balcao" element={<Backoffice><Balcao /></Backoffice>} />
             <Route path="/clientes" element={<Backoffice><Customers /></Backoffice>} />

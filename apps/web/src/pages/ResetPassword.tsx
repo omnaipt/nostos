@@ -38,7 +38,7 @@ export default function ResetPassword() {
       return;
     }
     toast.success("Palavra-passe alterada");
-    navigate("/");
+    navigate("/inicio");
   };
 
   return (

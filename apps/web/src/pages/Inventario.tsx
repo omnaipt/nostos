@@ -78,7 +78,7 @@ export default function Inventario() {
       <div className="container max-w-3xl py-8">
         <header className="mb-6 flex items-center justify-between">
           <h1 className="font-display text-2xl font-semibold text-atlantico-900">Inventário aplicado</h1>
-          <Link to="/" className={buttonVariants({ variant: "outline", size: "sm" })}>
+          <Link to="/inicio" className={buttonVariants({ variant: "outline", size: "sm" })}>
             Voltar
           </Link>
         </header>
@@ -136,7 +136,7 @@ export default function Inventario() {
             Contagem física do stock. Só as linhas preenchidas geram acerto.
           </p>
         </div>
-        <Link to="/" className={buttonVariants({ variant: "outline", size: "sm" })}>
+        <Link to="/inicio" className={buttonVariants({ variant: "outline", size: "sm" })}>
           Voltar
         </Link>
       </header>

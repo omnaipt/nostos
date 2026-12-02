@@ -33,7 +33,7 @@ export interface NavItem {
 
 // Superset ordenado da navegação do backoffice. Cada role vê um subconjunto.
 const ALL_NAV: NavItem[] = [
-  { to: "/", label: "Início", end: true },
+  { to: "/inicio", label: "Início", end: true },
   { to: "/disponibilidade", label: "Reservas" },
   { to: "/balcao", label: "Balcão" },
   { to: "/ementa", label: "Ementa" },
@@ -83,7 +83,7 @@ export function homeForRole(role: MemberRole): string {
   if (role === "balcao") return "/balcao";
   if (role === "cozinha") return "/ementa";
   if (role === "consultor") return "/haccp";
-  return "/";
+  return "/inicio";
 }
 
 // "/" casa exacto (é o Início); o resto por prefixo de segmento, para apanhar

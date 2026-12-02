@@ -16,7 +16,7 @@ describe("canManagePantry (item 4)", () => {
 describe("canAccess", () => {
   it("owner e gestor acedem a tudo", () => {
     for (const role of ["owner", "gestor"] as MemberRole[]) {
-      for (const path of ["/", "/disponibilidade", "/balcao", "/ementa", "/margens", "/despensa", "/definicoes"]) {
+      for (const path of ["/inicio", "/disponibilidade", "/balcao", "/ementa", "/margens", "/despensa", "/definicoes"]) {
         expect(canAccess(role, path)).toBe(true);
       }
     }
@@ -80,8 +80,8 @@ describe("homeForRole", () => {
   it("balcão abre no /balcao, cozinha na ementa, owner/gestor no Início", () => {
     expect(homeForRole("balcao")).toBe("/balcao");
     expect(homeForRole("cozinha")).toBe("/ementa");
-    expect(homeForRole("owner")).toBe("/");
-    expect(homeForRole("gestor")).toBe("/");
+    expect(homeForRole("owner")).toBe("/inicio");
+    expect(homeForRole("gestor")).toBe("/inicio");
   });
   it("consultor abre no HACCP", () => {
     expect(homeForRole("consultor")).toBe("/haccp");
@@ -100,7 +100,7 @@ describe("navForRole", () => {
   });
   it("owner vê o Início e o Balcão", () => {
     const tos = navForRole("owner").map((n) => n.to);
-    expect(tos).toContain("/");
+    expect(tos).toContain("/inicio");
     expect(tos).toContain("/balcao");
     expect(tos).toContain("/definicoes");
     expect(tos).toContain("/haccp");

@@ -46,7 +46,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <header className="sticky top-0 z-40 border-b border-atlantico-700 bg-atlantico-900 text-areia-50 shadow-warm">
         <div className="container flex h-14 items-center gap-3">
           <Link
-            to="/"
+            to="/inicio"
             aria-label="Início"
             className="flex shrink-0 items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-atlantico-300"
           >
