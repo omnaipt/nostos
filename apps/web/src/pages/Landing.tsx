@@ -16,6 +16,7 @@ import {
   Wine,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { NO_SITE, ORIGEM_APP } from "@/lib/hosts";
 import {
   CabecalhoVertical,
   VOLTAR,
@@ -109,7 +110,10 @@ export default function Landing() {
       style={{ "--acento": "var(--acento-rest)" } as React.CSSProperties}
     >
       {/* Cabeçalho e topo no mesmo molde das outras verticais (14-11-2026). */}
-      <CabecalhoVertical vertical="rest" entrar={{ href: "/login", interno: true }} />
+      <CabecalhoVertical
+        vertical="rest"
+        entrar={NO_SITE ? { href: ORIGEM_APP } : { href: "/login", interno: true }}
+      />
 
       <section className="container max-w-3xl pb-16 pt-8 sm:pb-24 sm:pt-14">
         <h1 className="text-4xl font-semibold leading-[1.1] tracking-[-0.015em] text-[var(--titulo)] sm:text-5xl">

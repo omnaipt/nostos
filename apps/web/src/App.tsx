@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate, useNavigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { Toaster } from "sonner";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
@@ -8,6 +8,7 @@ import { RoleGate } from "@/components/RoleGate";
 import { AppShell } from "@/components/AppShell";
 import { RoleProvider, useRole } from "@/contexts/RoleContext";
 import { homeForRole } from "@/lib/roles";
+import { NA_APP, destinoPorHost } from "@/lib/hosts";
 import Login from "@/pages/Login";
 import Dashboard from "@/pages/Dashboard";
 import Landing from "@/pages/Landing";
@@ -67,6 +68,18 @@ function Inicio() {
   );
 }
 
+// Site em nostos.pt, aplicação em rest.nostos.pt (lib/hosts.ts): um endereço do
+// lado errado salta para o lado certo, com o caminho, a pesquisa e o fragmento.
+function GuardaHost({ children }: { children: React.ReactNode }) {
+  const { pathname, search, hash } = useLocation();
+  const destino = destinoPorHost(window.location.hostname, pathname, search, hash);
+  useEffect(() => {
+    if (destino) window.location.replace(destino);
+  }, [destino]);
+  if (destino) return null;
+  return <>{children}</>;
+}
+
 function RoleHome() {
   const { role, isLoading } = useRole();
   const navigate = useNavigate();
@@ -99,6 +112,7 @@ export default function App() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <BrowserRouter basename={import.meta.env.BASE_URL}>
+          <GuardaHost>
           <Routes>
             <Route path="/login" element={<Login />} />
             <Route path="/onboarding" element={<Onboarding />} />
@@ -122,7 +136,7 @@ export default function App() {
               />
             )}
             {/* Raiz: sempre a página da marca. O Início dos membros está em /inicio. */}
-            <Route path="/" element={<Marca />} />
+            <Route path="/" element={NA_APP ? <Navigate to="/inicio" replace /> : <Marca />} />
             <Route path="/inicio" element={<Inicio />} />
             <Route path="/disponibilidade" element={<Backoffice><Availability /></Backoffice>} />
             <Route path="/balcao" element={<Backoffice><Balcao /></Backoffice>} />
@@ -168,6 +182,7 @@ export default function App() {
             <Route path="/index" element={<Navigate to="/" replace />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </GuardaHost>
         </BrowserRouter>
         <Toaster richColors position="top-right" />
       </AuthProvider>

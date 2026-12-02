@@ -3,13 +3,14 @@ import { QRCodeSVG } from "qrcode.react";
 import { Download, Copy } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { origemPublica } from "@/lib/hosts";
 
 // QR do menu público. Renderiza um SVG (nítido a qualquer tamanho de
 // impressão) e permite descarregar o SVG e copiar o link. O URL deriva do
 // slug do restaurante e do domínio actual (nostos.pt em produção).
 
 export function MenuQR({ slug }: { slug: string }) {
-  const url = `${window.location.origin}/m/${slug}`;
+  const url = `${origemPublica()}/m/${slug}`;
   const ref = useRef<HTMLDivElement>(null);
 
   function downloadSvg() {

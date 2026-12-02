@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Link } from "react-router-dom";
+import { origemPublica } from "@/lib/hosts";
 import { useActiveRestaurant } from "@/hooks/use-active-restaurant";
 import { useOwnerSummary, type WeekSummary } from "@/hooks/use-owner-summary";
 import { useIngredients } from "@/hooks/use-ingredients";
@@ -27,13 +28,13 @@ function saudacao(): string {
 
 export default function Dashboard() {
   const { data: restaurant } = useActiveRestaurant();
-  const publicUrl = restaurant?.slug ? `${window.location.origin}/r/${restaurant.slug}` : null;
-  const menuUrl = restaurant?.slug ? `${window.location.origin}/m/${restaurant.slug}` : null;
+  const publicUrl = restaurant?.slug ? `${origemPublica()}/r/${restaurant.slug}` : null;
+  const menuUrl = restaurant?.slug ? `${origemPublica()}/m/${restaurant.slug}` : null;
   // Take-away só tem link quando a casa o liga nas Definições (0022); enquanto
   // takeaway_enabled for false, a página pública rejeita as encomendas, por
   // isso mostrar o link seria oferecer uma porta fechada.
   const takeawayUrl = restaurant?.slug && restaurant.takeaway_enabled
-    ? `${window.location.origin}/m/${restaurant.slug}/levar`
+    ? `${origemPublica()}/m/${restaurant.slug}/levar`
     : null;
   const summaryQuery = useOwnerSummary(restaurant?.id);
 
