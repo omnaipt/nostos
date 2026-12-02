@@ -39,12 +39,12 @@ export default function Corps() {
         </a>
       </div>
 
-      <figure className="mt-12">
+      <figure className="mt-12 lg:-mx-24 xl:-mx-40">
         <img
           src={ecraCobertura}
           alt="Lista de turnos abaixo do mínimo no nostos corps, com o que falta em cada um, o reforço disponível nesse dia e o botão Cobrir"
           width={1680}
-          height={1132}
+          height={693}
           className="w-full rounded-[10px] border border-[var(--regua)] shadow-[0_1px_3px_rgba(22,64,60,.06),0_4px_14px_rgba(22,64,60,.08)]"
         />
         <figcaption className="mt-3 text-sm text-[var(--texto-2)]">
@@ -67,7 +67,7 @@ export default function Corps() {
           compensar pagar horas extra e passa a compensar contratar. A conta inclui os encargos, um
           teto de horas extra por pessoa e o custo de um turno que fica por cobrir.
         </p>
-        <figure className="mt-6">
+        <figure className="mt-6 lg:-mx-24 xl:-mx-40">
         <img
           src={ecraPlaneamento}
           alt="Quatro indicadores do ano no nostos corps: horas que o serviço pede, horas escaladas em turno normal, horas extra planeadas e margem com o reforço"
@@ -88,7 +88,7 @@ export default function Corps() {
           PIN. Rendição, ocorrências e relatório de turno. Quem coordena vê, por dia e por turno, o
           que foi feito, o que ficou por fazer e o que não está conforme.
         </p>
-        <figure className="mt-6">
+        <figure className="mt-6 lg:-mx-24 xl:-mx-40">
         <img
           src={ecraChecklists}
           alt="Controlo das verificações de entrada de turno no nostos corps, por dia, turno e viatura, com quem assinou e a que horas"
@@ -121,7 +121,7 @@ export default function Corps() {
             "Português e espanhol, regras por posto e registo de quem fez o quê",
           ]}
         />
-        <figure className="mt-6">
+        <figure className="mt-6 lg:-mx-24 xl:-mx-40">
         <img
           src={ecra}
           alt="Escala semanal de uma brigada no nostos corps, com os turnos de manhã, tarde e noite de cada equipa"
