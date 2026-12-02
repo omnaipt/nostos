@@ -10,6 +10,6 @@ if (!url || !anonKey) {
   );
 }
 
-export const supabase = createClient<Database>(url ?? "", anonKey ?? "", {
+export const supabase = createClient<Database>(url || "https://sem-configuracao.invalid", anonKey || "sem-configuracao", {
   auth: { persistSession: true, autoRefreshToken: true },
 });
