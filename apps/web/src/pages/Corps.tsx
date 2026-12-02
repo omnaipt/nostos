@@ -8,6 +8,9 @@ import {
   usePageMeta,
 } from "@/components/site/SiteChrome";
 import ecra from "@/assets/site/ecra-corps.png";
+import ecraCobertura from "@/assets/site/ecra-corps-cobertura.png";
+import ecraChecklists from "@/assets/site/ecra-corps-checklists.png";
+import ecraPlaneamento from "@/assets/site/ecra-corps-planeamento.png";
 
 // nostos.pt/corps. Tratamento por você. Textos de 01-12-2026 (por aprovar): a página passa a
 // mostrar o que distingue o produto (cobrir turnos, contratar ou pagar extra, o que se fez no turno)
@@ -38,14 +41,14 @@ export default function Corps() {
 
       <figure className="mt-12">
         <img
-          src={ecra}
-          alt="Escala semanal de uma brigada no nostos corps, com os turnos de manhã, tarde e noite de cada equipa"
-          width={1050}
-          height={758}
+          src={ecraCobertura}
+          alt="Lista de turnos abaixo do mínimo no nostos corps, com o que falta em cada um, o reforço disponível nesse dia e o botão Cobrir"
+          width={1680}
+          height={1132}
           className="w-full rounded-[10px] border border-[var(--regua)] shadow-[0_1px_3px_rgba(22,64,60,.06),0_4px_14px_rgba(22,64,60,.08)]"
         />
         <figcaption className="mt-3 text-sm text-[var(--texto-2)]">
-          Escala semanal de uma brigada, com dados de demonstração.
+          Turnos abaixo do mínimo nas próximas semanas, com o reforço disponível em cada dia. Dados de demonstração.
         </figcaption>
       </figure>
 
@@ -64,6 +67,19 @@ export default function Corps() {
           compensar pagar horas extra e passa a compensar contratar. A conta inclui os encargos, um
           teto de horas extra por pessoa e o custo de um turno que fica por cobrir.
         </p>
+        <figure className="mt-6">
+        <img
+          src={ecraPlaneamento}
+          alt="Quatro indicadores do ano no nostos corps: horas que o serviço pede, horas escaladas em turno normal, horas extra planeadas e margem com o reforço"
+          width={1700}
+          height={227}
+          loading="lazy"
+          className="w-full rounded-[10px] border border-[var(--regua)] shadow-[0_1px_3px_rgba(22,64,60,.06),0_4px_14px_rgba(22,64,60,.08)]"
+        />
+        <figcaption className="mt-3 text-sm text-[var(--texto-2)]">
+          Balanço de horas do ano: o que o serviço pede, o que a escala dá e a margem. Dados de demonstração.
+        </figcaption>
+      </figure>
       </Bloco>
 
       <Bloco titulo="O que se fez no turno">
@@ -72,6 +88,19 @@ export default function Corps() {
           PIN. Rendição, ocorrências e relatório de turno. Quem coordena vê, por dia e por turno, o
           que foi feito, o que ficou por fazer e o que não está conforme.
         </p>
+        <figure className="mt-6">
+        <img
+          src={ecraChecklists}
+          alt="Controlo das verificações de entrada de turno no nostos corps, por dia, turno e viatura, com quem assinou e a que horas"
+          width={1708}
+          height={893}
+          loading="lazy"
+          className="w-full rounded-[10px] border border-[var(--regua)] shadow-[0_1px_3px_rgba(22,64,60,.06),0_4px_14px_rgba(22,64,60,.08)]"
+        />
+        <figcaption className="mt-3 text-sm text-[var(--texto-2)]">
+          Verificações de entrada de turno por viatura, com quem assinou e a que horas. Dados de demonstração.
+        </figcaption>
+      </figure>
       </Bloco>
 
       <Bloco titulo="Horas prontas para os salários">
@@ -92,6 +121,19 @@ export default function Corps() {
             "Português e espanhol, regras por posto e registo de quem fez o quê",
           ]}
         />
+        <figure className="mt-6">
+        <img
+          src={ecra}
+          alt="Escala semanal de uma brigada no nostos corps, com os turnos de manhã, tarde e noite de cada equipa"
+          width={1050}
+          height={758}
+          loading="lazy"
+          className="w-full rounded-[10px] border border-[var(--regua)] shadow-[0_1px_3px_rgba(22,64,60,.06),0_4px_14px_rgba(22,64,60,.08)]"
+        />
+        <figcaption className="mt-3 text-sm text-[var(--texto-2)]">
+          Escala semanal de uma brigada, com dados de demonstração.
+        </figcaption>
+      </figure>
       </Bloco>
 
       <Bloco titulo="A seguir">
