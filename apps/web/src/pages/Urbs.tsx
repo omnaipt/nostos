@@ -1,11 +1,16 @@
 import {
   Bloco,
+  Convite,
   Estado,
   Lista,
   PaginaVertical,
-  botaoPrincipal,
+  Perguntas,
+  botaoVivo,
+  textoTopo,
+  tituloTopo,
   usePageMeta,
 } from "@/components/site/SiteChrome";
+import { Ponte } from "@/components/site/Ponte";
 import ecraUrbs from "@/assets/site/ecra-urbs.png";
 
 // nostos.pt/urbs: página curta, do tamanho do que já se pode afirmar.
@@ -18,23 +23,52 @@ export default function Urbs() {
   usePageMeta(
     "nostos urbs · os processos de licenciamento do seu atelier",
     "O nostos urbs acompanha cada processo urbanístico: fases, prazos, pedidos da câmara e elementos instrutórios. Em teste com gabinetes de arquitetura.",
+    "urbs",
   );
 
   return (
-    <PaginaVertical vertical="urbs" entrar={{ href: APP + "/entrar" }}>
-      <h1 className="text-4xl font-semibold leading-[1.1] tracking-[-0.015em] text-[var(--titulo)] sm:text-5xl">
-        Os processos de licenciamento do seu atelier, num só sítio.
-      </h1>
-      <p className="mt-6 text-lg leading-relaxed">
-        O nostos urbs acompanha cada processo urbanístico: fases, prazos, pedidos da câmara e
-        elementos instrutórios. Verifica o projeto contra as regras do concelho antes de submeter. O
-        atelier confirma e assina.
-      </p>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <a href={APP + "/registo"} className={botaoPrincipal}>
-          Registar o meu gabinete
-        </a>
+    <PaginaVertical
+      vertical="urbs"
+      entrar={{ href: APP + "/entrar" }}
+      topo={
+        <>
+          <h1 className={tituloTopo}>
+            Os processos de licenciamento do seu atelier, num só sítio.
+          </h1>
+          <p className={textoTopo}>
+            O nostos urbs acompanha cada processo urbanístico: fases, prazos, pedidos da câmara e
+            elementos instrutórios. Verifica o projeto contra as regras do concelho antes de submeter. O
+            atelier confirma e assina.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={APP + "/registo"} className={botaoVivo}>
+              Registar o meu gabinete
+            </a>
+          </div>
+        </>
+      }
+    >
+
+      <div className="mt-12">
+        <Ponte
+          origem="Email da câmara, 4 de janeiro"
+          original={"Pedido de aperfeiçoamento.\nFalta o termo de responsabilidade.\nPrazo: 10 dias úteis."}
+          titulo="O que o urbs regista"
+          frase="Responder até 18 de janeiro"
+          detalhe="O pedido fica no processo certo, com o prazo contado e quem tem de agir."
+        />
+        <p className="mt-3 text-sm text-[var(--texto-2)]">Exemplo com dados fictícios.</p>
       </div>
+
+      <Perguntas
+        titulo="O que um atelier precisa de saber à segunda-feira"
+        itens={[
+          ["Que prazo acaba primeiro?", "A carteira mostra o prazo mais próximo de cada processo e os que terminam em três dias."],
+          ["De quem estamos à espera?", "Cada processo diz se está do lado do gabinete ou da câmara."],
+          ["O que ficou esquecido?", "Os processos sem movimento há mais de 30 dias aparecem à parte."],
+          ["Está tudo pronto para submeter?", "O projeto é verificado contra as regras do concelho e os elementos instrutórios. O atelier confirma e assina."],
+        ]}
+      />
 
       <figure className="mt-12">
         <img
@@ -42,7 +76,7 @@ export default function Urbs() {
           alt="Carteira de processos de um gabinete no nostos urbs, com fase, quem tem a bola e o prazo mais próximo de cada um"
           width={1070}
           height={740}
-          className="w-full rounded-[10px] border border-[var(--regua)] shadow-[0_1px_3px_rgba(22,64,60,.06),0_4px_14px_rgba(22,64,60,.08)]"
+          className="w-full rounded-[16px] border border-[var(--regua)]"
         />
         <figcaption className="mt-3 text-sm text-[var(--texto-2)]">Carteira de processos, com dados de demonstração.</figcaption>
       </figure>
@@ -70,6 +104,11 @@ export default function Urbs() {
         </p>
         <p className="mt-3">No máximo 100 € por mês, sem limite de processos.</p>
       </Bloco>
+      <Convite
+        vertical="urbs"
+        titulo="Quantos processos tem em curso?"
+        texto="Se estão numa folha de cálculo, é por aí que começamos: o urbs importa-a e devolve-lhe os prazos."
+      />
     </PaginaVertical>
   );
 }

@@ -490,7 +490,7 @@ export default function Entradas() {
             atualizam-se automaticamente.
           </p>
         </div>
-        <Link to="/" className={buttonVariants({ variant: "outline", size: "sm" })}>
+        <Link to="/inicio" className={buttonVariants({ variant: "outline", size: "sm" })}>
           Voltar
         </Link>
       </header>

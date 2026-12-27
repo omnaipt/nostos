@@ -25,6 +25,9 @@ export const ROLE_HINT: Record<MemberRole, string> = {
     "Só o módulo HACCP, em leitura, mais a verificação de eficácia de não conformidades.",
 };
 
+// Início da aplicação. Era "/" até 27-12-2026; a raiz passou a ser só a página da marca.
+export const INICIO = "/inicio";
+
 export interface NavItem {
   to: string;
   label: string;
@@ -33,7 +36,7 @@ export interface NavItem {
 
 // Superset ordenado da navegação do backoffice. Cada role vê um subconjunto.
 const ALL_NAV: NavItem[] = [
-  { to: "/", label: "Início", end: true },
+  { to: INICIO, label: "Início", end: true },
   { to: "/disponibilidade", label: "Reservas" },
   { to: "/balcao", label: "Balcão" },
   { to: "/ementa", label: "Ementa" },
@@ -78,15 +81,15 @@ export function navForRole(role: MemberRole): NavItem[] {
 }
 
 // Início efectivo do role: o balcão abre no /balcao (é o seu ecrã de trabalho),
-// a cozinha na Ementa. owner/gestor mantêm o Dashboard em "/".
+// a cozinha na Ementa. owner/gestor mantêm o Dashboard em INICIO.
 export function homeForRole(role: MemberRole): string {
   if (role === "balcao") return "/balcao";
   if (role === "cozinha") return "/ementa";
   if (role === "consultor") return "/haccp";
-  return "/";
+  return INICIO;
 }
 
-// "/" casa exacto (é o Início); o resto por prefixo de segmento, para apanhar
+// Por prefixo de segmento, para apanhar
 // sub-rotas (ex.: /ementa/rever/:id herda de /ementa).
 export function canAccess(role: MemberRole, pathname: string): boolean {
   // Consultor é leitura: as sub-rotas de escrita do HACCP ficam-lhe vedadas
@@ -99,6 +102,6 @@ export function canAccess(role: MemberRole, pathname: string): boolean {
     return false;
   }
   return ALLOWED[role].some((p) =>
-    p === "/" ? pathname === "/" : pathname === p || pathname.startsWith(p + "/"),
+    pathname === p || pathname.startsWith(p + "/"),
   );
 }

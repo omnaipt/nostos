@@ -1,8 +1,7 @@
 import * as React from "react";
 import { Link, useLocation, useNavigationType } from "react-router-dom";
 import {
-  Estado,
-  Logotipo,
+  LogoProduto,
   Rodape,
   botaoPrincipal,
   guardarPosicaoDaMarca,
@@ -10,31 +9,35 @@ import {
   usePageMeta,
   type Vertical,
 } from "@/components/site/SiteChrome";
+import { LOGO_NOSTOS } from "@/components/site/logotipos";
 import { ComoConstruimos } from "@/components/site/ComoConstruimos";
 
 // Página de entrada de nostos.pt: apresenta a marca e encaminha para cada
 // vertical. Textos aprovados a 13-11-2026. O conteúdo de restaurantes vive em
 // /rest. A entrada do nostos corps só existe em builds a partir de 01-12-2026.
 
-type Entrada = { vertical: Vertical; paraQuem: string; linha: string; estado: string };
+type Entrada = { vertical: Vertical; paraQuem: string; linha: string; faz: string; estado: string };
 
 const ENTRADAS: Entrada[] = [
   {
     vertical: "rest",
     paraQuem: "Restaurantes",
-    linha: "Reservas sem comissões, menu digital e custo real de cada prato",
+    linha: "Sabe quanto lhe custa o prato que mais vende?",
+    faz: "Reservas sem comissões, menu digital e custo real de cada prato.",
     estado: "Restaurantes fundadores: 49 € por mês no primeiro ano",
   },
   {
     vertical: "urbs",
     paraQuem: "Ateliers de arquitetura",
-    linha: "Processos de licenciamento com prazos, pedidos e verificação",
+    linha: "Que prazo da câmara acaba primeiro?",
+    faz: "Processos de licenciamento com prazos, pedidos e verificação.",
     estado: "Em teste com gabinetes",
   },
   {
     vertical: "pulse",
     paraQuem: "Equipas comerciais",
-    linha: "O CRM montado à volta da forma como a sua empresa vende",
+    linha: "Quanto vale o que a sua equipa tem em aberto?",
+    faz: "O CRM montado à volta da forma como a sua empresa vende.",
     estado: "Em uso na OMNAI e em teste num cliente",
   },
   ...(__NOSTOS_CORPS__
@@ -42,7 +45,8 @@ const ENTRADAS: Entrada[] = [
         {
           vertical: "corps" as const,
           paraQuem: "Operações com pessoas e meios",
-          linha: "Ponto, escalas e equipas de serviços que vivem das suas pessoas",
+          linha: "Que turno de sábado vai ficar por cobrir?",
+          faz: "Ponto, escalas e equipas de serviços que vivem das suas pessoas.",
           estado: "Em operação",
         },
       ]
@@ -70,18 +74,21 @@ export default function Marca() {
       {/* Sem "Entrar" aqui (David, 14-11-2026): a entrada faz-se dentro de cada
           produto, para levar à aplicação certa. */}
       <header className="container flex items-center py-6">
-        <img src="/brand/nostos-base.svg" alt="nostos" className="h-14 sm:h-[4.5rem]" />
+        <img src={LOGO_NOSTOS} alt="nostos" className="h-11 w-auto sm:h-[52px]" />
       </header>
 
       <main>
-        <section className="container max-w-3xl pb-16 pt-10 sm:pb-20 sm:pt-16">
-          <h1 className="text-4xl font-semibold leading-[1.1] tracking-[-0.015em] text-[var(--titulo)] sm:text-6xl">
+        <section className="container pb-16 pt-8 sm:pb-24 sm:pt-16">
+          <h1 className="max-w-4xl text-5xl font-bold leading-[1.0] tracking-[-0.04em] text-[var(--titulo)] text-balance sm:text-7xl lg:text-8xl">
             Software que conhece o seu negócio.
           </h1>
-          <p className="mt-6 text-lg leading-relaxed">
-            Nostos é uma família de produtos. Uns são feitos para um setor, como os restaurantes e os ateliers de arquitetura. Outros são
-            plataformas que se configuram para cada empresa. A base é a mesma em todos; muda o que interessa a cada
-            negócio.
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed">
+            Prazos, escalas, reservas, comissões: há trabalho que come horas à sua equipa todas as semanas. Cada
+            produto Nostos parte dos registos que já tem, faz essa parte e mostra o que falta decidir.
+          </p>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[var(--texto-2)]">
+            Uns são feitos para um setor, como os restaurantes e os ateliers de arquitetura. Outros configuram-se para
+            cada empresa.
           </p>
           <a href="#produtos" className={botaoPrincipal + " mt-8"}>
             Ver os produtos
@@ -89,9 +96,9 @@ export default function Marca() {
         </section>
 
         <section className="border-y border-[var(--regua)] bg-[var(--realce)] py-12">
-          <div className="container max-w-3xl">
-            <h2 className="text-lg font-semibold text-[var(--titulo)]">O nome</h2>
-            <p className="mt-3 text-lg leading-relaxed">
+          <div className="container">
+            <h2 className="text-2xl font-bold tracking-[-0.02em] text-[var(--titulo)] sm:text-3xl">O nome</h2>
+            <p className="mt-3 max-w-2xl text-lg leading-relaxed">
               Nostos é o regresso a casa, em grego. Fazemos software em que cada setor se sente em
               casa, com as suas regras e as suas palavras. Ele trata das reservas, dos prazos, das
               escalas e das contas, para que cada equipa volte ao que sabe fazer.
@@ -106,16 +113,15 @@ export default function Marca() {
                 key={e.vertical}
                 to={"/" + e.vertical}
                 onClick={guardarPosicaoDaMarca}
-                className="group flex flex-col rounded-[10px] bg-[var(--cartao)] p-7 shadow-[0_1px_3px_rgba(22,64,60,.06),0_4px_14px_rgba(22,64,60,.08)] transition-shadow hover:shadow-[0_2px_6px_rgba(22,64,60,.07),0_12px_32px_rgba(22,64,60,.10)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--titulo)]"
-                style={{ "--acento": `var(--acento-${e.vertical})` } as React.CSSProperties}
+                data-produto={e.vertical}
+                className="group flex min-h-[19rem] flex-col rounded-[20px] bg-[var(--havia)] p-7 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--tinta)] focus-visible:ring-offset-2 sm:p-9"
               >
-                <Logotipo vertical={e.vertical} className="-ml-3 h-16 w-auto self-start" />
-                <p className="mt-4 text-sm font-medium text-[var(--texto-2)]">{e.paraQuem}</p>
-                <p className="mt-1 text-lg leading-snug text-[var(--titulo)]">{e.linha}</p>
-                <p className="mt-5">
-                  <Estado>{e.estado}</Estado>
-                </p>
-                <span className="mt-6 text-sm font-semibold text-[var(--acento)] underline-offset-4 group-hover:underline">
+                <LogoProduto vertical={e.vertical} escuro />
+                <p className="mt-6 text-sm font-medium">{e.paraQuem}</p>
+                <p className="mt-1 text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-balance">{e.linha}</p>
+                <p className="mt-4 leading-relaxed">{e.faz}</p>
+                <p className="mt-2 text-sm">{e.estado}</p>
+                <span className="mt-auto pt-8 font-semibold underline decoration-[var(--agora)] decoration-2 underline-offset-[6px] group-hover:decoration-4">
                   Ver nostos {e.vertical}
                 </span>
               </Link>

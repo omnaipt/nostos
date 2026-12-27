@@ -19,15 +19,16 @@ import { supabase } from "@/integrations/supabase/client";
 import {
   CabecalhoVertical,
   VOLTAR,
-  botaoPrincipal,
-  botaoSecundario,
+  TopoProduto,
+  botaoVivo,
+  textoTopo,
+  tituloTopo,
   useInicioDaPagina,
   usePageMeta,
 } from "@/components/site/SiteChrome";
 
-// Landing pública de nostos.pt — identidade Pinho & Tinta (Zé, 07-Jul).
-// Tokens de marca scoped em .landing (index.css): creme, verde pinho,
-// terracota; Fraunces como serifa de display; greca como friso.
+// nostos.pt/rest. Imagem do manual das marcas de dezembro de 2026: tokens de
+// .nostos-site (index.css), Host Grotesk, sem creme, serifa nem meandro.
 // Decisões mantidas: SEM preço à vista; CTA founding; leads via RPC 0009.
 
 const LINE = [
@@ -40,32 +41,6 @@ const LINE = [
 
 const pine = "text-[hsl(var(--brand-pine))]";
 const soft = "text-[hsl(var(--brand-pine-soft))]";
-
-// Símbolo da marca (o meandro do favicon), como glifo único e nítido.
-function Mark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="20 20 88 88" className={className} aria-hidden="true">
-      <path
-        d="M 32 96 L 32 32 L 96 32 L 96 73.41 L 54.59 73.41 L 54.59 54.59 L 77.18 54.59"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="11.29"
-      />
-    </svg>
-  );
-}
-
-// Separador de secção: linha fina · símbolo · linha fina. Um ornamento, não
-// um friso repetido (feedback David 07-Jul).
-function Ornament() {
-  return (
-    <div className="flex items-center justify-center gap-5 py-3" aria-hidden="true">
-      <span className="h-px w-16 bg-[hsl(var(--brand-pine)/0.18)] sm:w-24" />
-      <Mark className="h-6 w-6 text-[hsl(var(--brand-terracotta))]" />
-      <span className="h-px w-16 bg-[hsl(var(--brand-pine)/0.18)] sm:w-24" />
-    </div>
-  );
-}
 
 function CtaPrimary({
   href,
@@ -81,7 +56,7 @@ function CtaPrimary({
   full?: boolean;
 }) {
   const cls =
-    "inline-flex items-center justify-center gap-2 rounded-[7px] bg-[hsl(var(--brand-terracotta))] px-7 py-3.5 text-base font-semibold text-[hsl(var(--brand-cream))] shadow-[0_2px_0_hsl(var(--brand-terracotta-deep))] transition-all hover:-translate-y-0.5 hover:bg-[hsl(var(--brand-terracotta-deep))] hover:shadow-[0_4px_12px_hsl(var(--brand-terracotta)/0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-terracotta))] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60 " +
+    "inline-flex items-center justify-center gap-2 rounded-[12px] bg-[hsl(var(--brand-terracotta))] px-7 py-3.5 text-base font-semibold text-[hsl(var(--brand-cream))] transition-all hover:bg-[hsl(var(--brand-terracotta-deep))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-terracotta))] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60 " +
     (full ? "w-full" : "");
   if (href) {
     return (
@@ -102,47 +77,50 @@ export default function Landing() {
   usePageMeta(
     "nostos rest · o sistema operativo do teu restaurante",
     "Da despensa à reserva, num só sítio. Reservas sem comissões, menu digital com QR e a ficha técnica de cada prato escrita por IA, com food cost e margem. Feito em Portugal.",
+    "rest",
   );
   return (
     <div
       className="landing nostos-site min-h-screen bg-[hsl(var(--brand-cream))] text-[hsl(var(--brand-pine))] antialiased"
-      style={{ "--acento": "var(--acento-rest)" } as React.CSSProperties}
+      data-produto="rest"
     >
       {/* Cabeçalho e topo no mesmo molde das outras verticais (14-11-2026). */}
-      <CabecalhoVertical vertical="rest" entrar={{ href: "/login", interno: true }} />
+      <CabecalhoVertical vertical="rest" entrar={{ href: "/inicio", interno: true }} />
 
-      <section className="container max-w-3xl pb-16 pt-8 sm:pb-24 sm:pt-14">
-        <h1 className="text-4xl font-semibold leading-[1.1] tracking-[-0.015em] text-[var(--titulo)] sm:text-5xl">
-          O sistema operativo do teu <em className="italic">restaurante</em>.
-        </h1>
-        <p className="mt-6 text-lg leading-relaxed text-[var(--texto)]">
+      <TopoProduto>
+        <h1 className={tituloTopo}>O sistema operativo do teu restaurante.</h1>
+        <p className={textoTopo}>
           Da despensa à reserva, num só sítio. Sem comissões por reserva. Feito para quem gere a
           casa, não para engenheiros.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href="#fundador" className={botaoPrincipal}>
+          <a href="#fundador" className={botaoVivo}>
             Quero ser restaurante fundador
           </a>
-          <a href="/m/restaurante-saloio-demo" target="_blank" rel="noreferrer" className={botaoSecundario}>
+          <a
+            href="/m/restaurante-saloio-demo"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center justify-center rounded-[12px] border border-white px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-white hover:text-[var(--havia)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--havia)]"
+          >
             Vê um menu de exemplo
           </a>
         </div>
-        <p className="mt-6 text-sm text-[hsl(var(--brand-pine-soft))]">
-          Sem comissões · Alergénios UE no menu · Clientes que voltam
-        </p>
+        <p className="mt-6 text-sm">Sem comissões · Alergénios UE no menu · Clientes que voltam</p>
+      </TopoProduto>
+
+      <section className="container max-w-3xl pb-16 sm:pb-24">
         <figure className="mt-12">
           <img
             src={ecraRest}
             alt="Margens do menu no nostos rest, com o custo e a margem de cada prato"
             width={900}
             height={758}
-            className="w-full rounded-[10px] border border-[var(--regua)] shadow-[0_1px_3px_rgba(22,64,60,.06),0_4px_14px_rgba(22,64,60,.08)]"
+            className="w-full rounded-[16px] border border-[var(--regua)]"
           />
           <figcaption className="mt-3 text-sm text-[var(--texto-2)]">Margem de cada prato, num restaurante de demonstração.</figcaption>
         </figure>
       </section>
-
-      <Ornament />
 
       {/* A linha completa */}
       <section className="bg-[hsl(var(--brand-paper))] py-14">
@@ -153,7 +131,7 @@ export default function Landing() {
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:items-stretch sm:justify-center sm:gap-3">
             {LINE.map((step, i) => (
               <React.Fragment key={step.label}>
-                <div className="w-full max-w-[15rem] rounded-[7px] border border-[hsl(var(--brand-pine)/0.14)] bg-white px-3 py-4 text-center shadow-[0_1px_2px_hsl(var(--brand-pine)/0.06)] sm:w-32 sm:max-w-none">
+                <div className="w-full max-w-[15rem] rounded-[12px] border border-[hsl(var(--brand-pine)/0.14)] bg-white px-3 py-4 text-center shadow-[0_1px_2px_hsl(var(--brand-pine)/0.06)] sm:w-32 sm:max-w-none">
                   <p className={"font-display text-base font-semibold " + pine}>{step.label}</p>
                   <p className="mt-0.5 text-xs text-[hsl(var(--brand-pine-soft))]">{step.sub}</p>
                 </div>
@@ -202,10 +180,9 @@ export default function Landing() {
 
           {/* Card "ficha de papel" — o herói visual */}
           <div className="relative mx-auto w-full max-w-md">
-            <div className="absolute inset-0 translate-x-2 translate-y-2 rounded-[10px] bg-[hsl(var(--brand-pine)/0.10)]" aria-hidden />
-            <div className="relative rounded-[10px] border border-[hsl(var(--brand-pine)/0.15)] border-t-4 border-t-[hsl(var(--brand-terracotta))] bg-[hsl(var(--brand-paper))] p-7 shadow-sm">
+            <div className="relative rounded-[16px] border border-[hsl(var(--brand-pine)/0.15)] bg-[hsl(var(--brand-paper))] p-7 shadow-sm">
               <p className="text-xs font-semibold text-[hsl(var(--brand-pine-soft))]">
-                Ficha técnica · exemplo real
+                Ficha técnica · exemplo
               </p>
               <p className={"font-display mt-1 text-2xl font-semibold " + pine}>Bacalhau à Brás</p>
               <div className="mt-5 space-y-2.5 text-sm">
@@ -222,15 +199,13 @@ export default function Landing() {
                   <span className={"font-display text-2xl font-semibold " + pine}>75%</span>
                 </div>
               </div>
-              <p className="mt-5 inline-flex items-center gap-1.5 rounded-[7px] bg-[hsl(var(--brand-pine)/0.08)] px-3 py-1 text-xs font-medium text-[hsl(var(--brand-pine))]">
+              <p className="mt-5 inline-flex items-center gap-1.5 rounded-[12px] bg-[hsl(var(--brand-pine)/0.08)] px-3 py-1 text-xs font-medium text-[hsl(var(--brand-pine))]">
                 <ChefHat className="h-3.5 w-3.5" aria-hidden /> Gerada por IA · validada pelo chef
               </p>
             </div>
           </div>
         </div>
       </section>
-
-      <Ornament />
 
       {/* Já a funcionar */}
       <section className="bg-[hsl(var(--brand-paper))] py-16">
@@ -308,7 +283,7 @@ export default function Landing() {
             em cima está todo lá dentro, no primeiro dia.
           </p>
 
-          <div className="mx-auto mt-10 max-w-md rounded-[10px] border border-[hsl(var(--brand-pine)/0.15)] bg-white p-8 text-center shadow-sm">
+          <div className="mx-auto mt-10 max-w-md rounded-[16px] border border-[hsl(var(--brand-pine)/0.15)] bg-white p-8 text-center shadow-sm">
             <p className="text-sm font-semibold text-[hsl(var(--brand-pine-soft))]">
               Restaurantes fundadores
             </p>
@@ -406,17 +381,20 @@ export default function Landing() {
           <Link
             to="/"
             state={VOLTAR}
-            className="mb-4 inline-flex items-center justify-center rounded-[7px] border-2 border-[hsl(var(--brand-pine)/0.25)] px-6 py-2.5 text-sm font-medium text-[hsl(var(--brand-pine))] transition-colors hover:border-[hsl(var(--brand-pine))]"
+            className="mb-4 inline-flex items-center justify-center rounded-[12px] border-2 border-[hsl(var(--brand-pine)/0.25)] px-6 py-2.5 text-sm font-medium text-[hsl(var(--brand-pine))] transition-colors hover:border-[hsl(var(--brand-pine))]"
           >
             Voltar a nostos.pt
           </Link>
-          <Mark className="h-8 w-8 text-[hsl(var(--brand-terracotta))]" aria-hidden="true" />
           <p className="text-sm text-[hsl(var(--brand-pine-soft))]">
             nostos rest · um produto nostos · reservas@nostos.pt
           </p>
           <p className="max-w-xl text-xs leading-relaxed text-[hsl(var(--brand-pine-soft))]">
             O nostos é um produto da OMNAI Consulting, Lda · NIPC 519270592 · Rua dos Janotas 12,
             3.º B, 2715-094 Pero Pinheiro, Portugal · hello@omnai.pt ·{" "}
+            <Link className="underline underline-offset-2" to="/privacidade">
+              Política de privacidade
+            </Link>{" "}
+            ·{" "}
             <a className="underline underline-offset-2 hover:text-[hsl(var(--brand-terracotta))]" href="https://www.omnai.pt">
               omnai.pt
             </a>
@@ -455,7 +433,7 @@ function SheetRow({ k, v, strong }: { k: string; v: string; strong?: boolean }) 
 
 function Feature({ icon, title, text }: { icon: React.ReactNode; title: string; text: string }) {
   return (
-    <div className="rounded-[10px] border border-[hsl(var(--brand-pine)/0.12)] bg-white p-6 shadow-[0_1px_2px_hsl(var(--brand-pine)/0.05)] transition-shadow hover:shadow-[0_6px_20px_hsl(var(--brand-pine)/0.10)]">
+    <div className="rounded-[16px] border border-[hsl(var(--brand-pine)/0.12)] bg-white p-6">
       <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[hsl(var(--brand-pine)/0.08)] text-[hsl(var(--brand-pine))]">
         {icon}
       </div>
@@ -479,12 +457,12 @@ function Upcoming({
   estado?: string;
 }) {
   return (
-    <div className="rounded-[10px] border-2 border-dashed border-[hsl(var(--brand-pine)/0.2)] bg-white p-6">
+    <div className="rounded-[16px] border-2 border-dashed border-[hsl(var(--brand-pine)/0.2)] bg-white p-6">
       <div className="flex items-center justify-between">
         <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[hsl(var(--brand-pine)/0.08)] text-[hsl(var(--brand-pine-soft))]">
           {icon}
         </div>
-        <span className="rounded-[7px] bg-[hsl(var(--brand-pine)/0.08)] px-2.5 py-0.5 text-xs font-semibold text-[hsl(var(--brand-pine))]">
+        <span className="rounded-[12px] bg-[hsl(var(--brand-pine)/0.08)] px-2.5 py-0.5 text-xs font-semibold text-[hsl(var(--brand-pine))]">
           {estado}
         </span>
       </div>
@@ -495,7 +473,37 @@ function Upcoming({
 }
 
 const inputCls =
-  "flex h-12 w-full rounded-[7px] border border-[hsl(var(--brand-pine)/0.2)] bg-[hsl(var(--brand-paper))] px-4 text-base text-[hsl(var(--brand-pine))] placeholder:text-[hsl(var(--brand-pine)/0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-terracotta))]";
+  "flex h-12 w-full rounded-[12px] border border-[hsl(var(--brand-pine)/0.2)] bg-[hsl(var(--brand-paper))] px-4 text-base text-[hsl(var(--brand-pine))] placeholder:text-[hsl(var(--brand-pine)/0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-terracotta))]";
+
+interface PedidoRest {
+  nome: string;
+  restaurante: string;
+  telefone: string;
+  email: string;
+  mensagem: string;
+}
+
+/** Envia o pedido pela função pedido-rest, que grava e avisa por email. Se a
+ *  função não responder, grava diretamente: perde-se o aviso, nunca o pedido.
+ *  Devolve null em caso de sucesso, ou o código do erro. */
+async function enviarPedido(p: PedidoRest): Promise<string | null> {
+  const { error } = await supabase.functions.invoke("pedido-rest", { body: p });
+  if (!error) return null;
+  const resposta: unknown = error.context;
+  if (resposta instanceof Response && resposta.status === 422) {
+    const corpo = (await resposta.json().catch(() => null)) as { erro?: string } | null;
+    return corpo?.erro ?? "validacao";
+  }
+  const { error: erroGravacao } = await supabase.rpc("public_create_lead", {
+    p_name: p.nome,
+    p_restaurant_name: p.restaurante,
+    // A RPC converte vazio em null (nullif); os tipos gerados pedem string.
+    p_phone: p.telefone,
+    p_email: p.email,
+    p_message: p.mensagem,
+  });
+  return erroGravacao ? erroGravacao.message : null;
+}
 
 function LeadForm() {
   const [name, setName] = React.useState("");
@@ -519,20 +527,19 @@ function LeadForm() {
       return;
     }
     setSubmitting(true);
-    const { error } = await supabase.rpc("public_create_lead", {
-      p_name: name.trim(),
-      p_restaurant_name: restaurantName.trim(),
-      // A RPC converte vazio em null (nullif); os tipos gerados pedem string.
-      p_phone: phone.trim(),
-      p_email: email.trim(),
-      p_message: message.trim(),
+    const erro = await enviarPedido({
+      nome: name.trim(),
+      restaurante: restaurantName.trim(),
+      telefone: phone.trim(),
+      email: email.trim(),
+      mensagem: message.trim(),
     });
     setSubmitting(false);
-    if (error) {
+    if (erro) {
       toast.error(
-        error.message.includes("limite_pedidos")
+        erro.includes("limite_pedidos")
           ? "Já recebemos o teu pedido hoje. Falamos em breve."
-          : error.message.includes("email_invalido")
+          : erro.includes("email_invalido")
             ? "Confirma o email."
             : "Não foi possível enviar. Tenta outra vez ou escreve para reservas@nostos.pt.",
       );
@@ -543,7 +550,7 @@ function LeadForm() {
 
   if (done) {
     return (
-      <div className="mt-9 rounded-[10px] border border-[hsl(var(--brand-pine)/0.15)] bg-[hsl(var(--brand-paper))] p-9 text-center shadow-sm">
+      <div className="mt-9 rounded-[16px] border border-[hsl(var(--brand-pine)/0.15)] bg-[hsl(var(--brand-paper))] p-9 text-center shadow-sm">
         <p className={"font-display text-2xl font-semibold " + pine}>Recebido. Falamos em breve.</p>
         <p className="mt-3 text-sm leading-relaxed text-[hsl(var(--brand-pine-soft))]">
           Vamos contactar-te para marcar uma demonstração de 15 minutos com o teu restaurante em
@@ -556,7 +563,7 @@ function LeadForm() {
   return (
     <form
       onSubmit={submit}
-      className="mt-9 space-y-3 rounded-[10px] border border-[hsl(var(--brand-pine)/0.15)] bg-[hsl(var(--brand-paper))] p-6 shadow-sm sm:p-8"
+      className="mt-9 space-y-3 rounded-[16px] border border-[hsl(var(--brand-pine)/0.15)] bg-[hsl(var(--brand-paper))] p-6 shadow-sm sm:p-8"
     >
       <div className="grid gap-3 sm:grid-cols-2">
         <input
@@ -618,7 +625,10 @@ function LeadForm() {
         {submitting ? "A enviar..." : "Pedir demonstração"}
       </CtaPrimary>
       <p className="text-center text-xs text-[hsl(var(--brand-pine-soft))]">
-        Sem compromisso. Usamos o contacto só para falar contigo sobre o nostos.
+        Sem compromisso. Usamos o contacto só para falar contigo sobre o nostos.{" "}
+        <Link to="/privacidade" className="underline underline-offset-2">
+          Política de privacidade
+        </Link>
       </p>
     </form>
   );
