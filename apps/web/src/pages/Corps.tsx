@@ -4,7 +4,9 @@ import {
   Estado,
   Lista,
   PaginaVertical,
-  botaoPrincipal,
+  botaoVivo,
+  textoTopo,
+  tituloTopo,
   usePageMeta,
 } from "@/components/site/SiteChrome";
 import ecra from "@/assets/site/ecra-corps.png";
@@ -21,23 +23,30 @@ export default function Corps() {
   usePageMeta(
     "nostos corps · cada turno com a equipa que o serviço exige",
     "O nostos corps mostra com semanas de avanço os turnos abaixo do mínimo, quem os pode cobrir e quanto custa. Do quiosque no posto ao escritório.",
+    "corps",
   );
 
   return (
-    <PaginaVertical vertical="corps">
-      <h1 className="text-4xl font-semibold leading-[1.1] tracking-[-0.015em] text-[var(--titulo)] sm:text-5xl">
-        Cada turno com a equipa que o serviço exige.
-      </h1>
-      <p className="mt-6 text-lg leading-relaxed">
-        O nostos corps mostra, com semanas de avanço, os turnos que ficam abaixo do mínimo, quem os
-        pode cobrir e quanto custa. Para brigadas de bombeiros, segurança, limpeza e outros serviços
-        que vivem das suas equipas.
-      </p>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <a href={CONTACTO} className={botaoPrincipal}>
-          Fale connosco
-        </a>
-      </div>
+    <PaginaVertical
+      vertical="corps"
+      topo={
+        <>
+          <h1 className={tituloTopo}>
+            Cada turno com a equipa que o serviço exige.
+          </h1>
+          <p className={textoTopo}>
+            O nostos corps mostra, com semanas de avanço, os turnos que ficam abaixo do mínimo, quem os
+            pode cobrir e quanto custa. Para brigadas de bombeiros, segurança, limpeza e outros serviços
+            que vivem das suas equipas.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={CONTACTO} className={botaoVivo}>
+              Fale connosco
+            </a>
+          </div>
+        </>
+      }
+    >
 
       <figure className="mt-12 lg:-mx-24 xl:-mx-40">
         <img
@@ -45,7 +54,7 @@ export default function Corps() {
           alt="Lista de turnos abaixo do mínimo no nostos corps, com o que falta em cada um, o reforço disponível nesse dia e o botão Cobrir"
           width={1680}
           height={693}
-          className="w-full rounded-[10px] border border-[var(--regua)] shadow-[0_1px_3px_rgba(22,64,60,.06),0_4px_14px_rgba(22,64,60,.08)]"
+          className="w-full rounded-[16px] border border-[var(--regua)]"
         />
         <figcaption className="mt-3 text-sm text-[var(--texto-2)]">
           Turnos abaixo do mínimo nas próximas semanas, com o reforço disponível em cada dia. Dados de demonstração.
@@ -74,7 +83,7 @@ export default function Corps() {
           width={1700}
           height={227}
           loading="lazy"
-          className="w-full rounded-[10px] border border-[var(--regua)] shadow-[0_1px_3px_rgba(22,64,60,.06),0_4px_14px_rgba(22,64,60,.08)]"
+          className="w-full rounded-[16px] border border-[var(--regua)]"
         />
         <figcaption className="mt-3 text-sm text-[var(--texto-2)]">
           Balanço de horas do ano: o que o serviço pede, o que a escala dá e a margem. Dados de demonstração.
@@ -95,7 +104,7 @@ export default function Corps() {
           width={1708}
           height={893}
           loading="lazy"
-          className="w-full rounded-[10px] border border-[var(--regua)] shadow-[0_1px_3px_rgba(22,64,60,.06),0_4px_14px_rgba(22,64,60,.08)]"
+          className="w-full rounded-[16px] border border-[var(--regua)]"
         />
         <figcaption className="mt-3 text-sm text-[var(--texto-2)]">
           Verificações de entrada de turno por viatura, com quem assinou e a que horas. Dados de demonstração.
@@ -128,7 +137,7 @@ export default function Corps() {
           width={1050}
           height={758}
           loading="lazy"
-          className="w-full rounded-[10px] border border-[var(--regua)] shadow-[0_1px_3px_rgba(22,64,60,.06),0_4px_14px_rgba(22,64,60,.08)]"
+          className="w-full rounded-[16px] border border-[var(--regua)]"
         />
         <figcaption className="mt-3 text-sm text-[var(--texto-2)]">
           Escala semanal de uma brigada, com dados de demonstração.

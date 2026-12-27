@@ -71,25 +71,44 @@
    favicon), não friso repetido — decisão David 07-Jul ("não gosto destes
    traços"). Implementado como componente <Ornament/> na Landing. */
 
-/* ── Site público da marca nostos (13-11-2026) ───────────────────────────────
-   Página da marca e páginas curtas das verticais. Valores do ficheiro comum
-   nostos-tokens.css, superfície clara "creme afinado". Cada página define só
-   --acento a partir do acento da sua vertical; o resto é igual em todas. */
+/* ── Site público da marca nostos (27-12-2026) ───────────────────────────────
+   Manual das marcas de dezembro de 2026. Só as páginas públicas da marca: a
+   aplicação e as páginas dos restaurantes não usam esta classe. Em cada produto,
+   --havia é a cor do que já existia e --agora a cor viva, só onde há algo para
+   fazer. Valores do ficheiro comum nostos-ponte.css (repositório pulse). */
 .nostos-site {
-  --palavra: #16403C;
-  --fundo: #F7F2E8;
+  --tinta: #0D2320;
+  --fundo: #ECEFF0;
   --cartao: #FFFFFF;
-  --realce: #EFE8DA;
-  --titulo: #16403C;
-  --texto: #1B2A27;
-  --texto-2: #5A645F;
-  --regua: #DDD3C0;
-  --borda-controlo: #8C836F;
+  --realce: #DFE5E5;
+  --titulo: var(--tinta);
+  --texto: var(--tinta);
+  --texto-2: #4C5A57;
+  --regua: #D3DAD8;
+  --borda-controlo: #6F7D7A;
   --botao: #FFFFFF;
   --acento-texto: #FFFFFF;
+  --acento: var(--tinta);
+  --havia: var(--tinta);
+  --agora: #FFFFFF;
+  /* Só para o logótipo anterior nas páginas dos restaurantes (logotipo-aplicacao.ts). */
+  --palavra: #16403C;
   --acento-rest: #7A2E3A;
-  --acento-urbs: #1B4F9C;
-  --acento-pulse: #1E7B6A;
-  --acento-corps: #C84500;
-  --acento: var(--palavra);
+  font-family: "Host Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.nostos-site .font-display { font-family: inherit; font-weight: 700; letter-spacing: -0.025em; }
+.nostos-site [data-produto="rest"], .nostos-site[data-produto="rest"] { --havia: #7A2E3A; --agora: #FF8FA3; --acento: var(--havia); }
+.nostos-site [data-produto="urbs"], .nostos-site[data-produto="urbs"] { --havia: #1B4F9C; --agora: #7DB0FF; --acento: var(--havia); }
+.nostos-site [data-produto="pulse"], .nostos-site[data-produto="pulse"] { --havia: #16403C; --agora: #2EE6A6; --acento: var(--havia); }
+.nostos-site [data-produto="corps"], .nostos-site[data-produto="corps"] { --havia: #8A3000; --agora: #FF9A4D; --acento: var(--havia); }
+/* A página de restaurantes usa os nomes antigos dos tokens (.landing, que também
+   serve o menu e as reservas): aqui só mudam de valor dentro do site da marca. */
+.nostos-site.landing {
+  --brand-cream: 195 12% 93%;
+  --brand-cream-deep: 180 10% 89%;
+  --brand-pine: 172 46% 9%;
+  --brand-pine-soft: 167 8% 33%;
+  --brand-terracotta: 351 45% 33%;
+  --brand-terracotta-deep: 347 46% 25%;
+  --brand-paper: 0 0% 100%;
 }

@@ -3,7 +3,9 @@ import {
   Estado,
   Lista,
   PaginaVertical,
-  botaoPrincipal,
+  botaoVivo,
+  textoTopo,
+  tituloTopo,
   usePageMeta,
 } from "@/components/site/SiteChrome";
 import ecraUrbs from "@/assets/site/ecra-urbs.png";
@@ -18,23 +20,31 @@ export default function Urbs() {
   usePageMeta(
     "nostos urbs · os processos de licenciamento do seu atelier",
     "O nostos urbs acompanha cada processo urbanístico: fases, prazos, pedidos da câmara e elementos instrutórios. Em teste com gabinetes de arquitetura.",
+    "urbs",
   );
 
   return (
-    <PaginaVertical vertical="urbs" entrar={{ href: APP + "/entrar" }}>
-      <h1 className="text-4xl font-semibold leading-[1.1] tracking-[-0.015em] text-[var(--titulo)] sm:text-5xl">
-        Os processos de licenciamento do seu atelier, num só sítio.
-      </h1>
-      <p className="mt-6 text-lg leading-relaxed">
-        O nostos urbs acompanha cada processo urbanístico: fases, prazos, pedidos da câmara e
-        elementos instrutórios. Verifica o projeto contra as regras do concelho antes de submeter. O
-        atelier confirma e assina.
-      </p>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <a href={APP + "/registo"} className={botaoPrincipal}>
-          Registar o meu gabinete
-        </a>
-      </div>
+    <PaginaVertical
+      vertical="urbs"
+      entrar={{ href: APP + "/entrar" }}
+      topo={
+        <>
+          <h1 className={tituloTopo}>
+            Os processos de licenciamento do seu atelier, num só sítio.
+          </h1>
+          <p className={textoTopo}>
+            O nostos urbs acompanha cada processo urbanístico: fases, prazos, pedidos da câmara e
+            elementos instrutórios. Verifica o projeto contra as regras do concelho antes de submeter. O
+            atelier confirma e assina.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={APP + "/registo"} className={botaoVivo}>
+              Registar o meu gabinete
+            </a>
+          </div>
+        </>
+      }
+    >
 
       <figure className="mt-12">
         <img
@@ -42,7 +52,7 @@ export default function Urbs() {
           alt="Carteira de processos de um gabinete no nostos urbs, com fase, quem tem a bola e o prazo mais próximo de cada um"
           width={1070}
           height={740}
-          className="w-full rounded-[10px] border border-[var(--regua)] shadow-[0_1px_3px_rgba(22,64,60,.06),0_4px_14px_rgba(22,64,60,.08)]"
+          className="w-full rounded-[16px] border border-[var(--regua)]"
         />
         <figcaption className="mt-3 text-sm text-[var(--texto-2)]">Carteira de processos, com dados de demonstração.</figcaption>
       </figure>

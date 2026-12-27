@@ -1,5 +1,5 @@
 import * as React from "react";
-import { CONTACTO, Logotipo, botaoPrincipal } from "@/components/site/SiteChrome";
+import { CONTACTO, LogoProduto, botaoPrincipal } from "@/components/site/SiteChrome";
 
 // Página da marca, depois dos produtos: como cada produto é montado com peças
 // que já existem (pedido do David, 15-11-2026). Textos por aprovar.
@@ -83,17 +83,17 @@ const PASSOS: [string, string][] = [
 function Tabuleiro({ montagem }: { montagem: Montagem }) {
   return (
     <figure
-      className="rounded-[10px] bg-[var(--cartao)] p-6 shadow-[0_1px_3px_rgba(22,64,60,.06),0_4px_14px_rgba(22,64,60,.08)]"
-      style={{ "--acento": `var(--acento-${montagem.vertical})` } as React.CSSProperties}
+      className="rounded-[20px] bg-[var(--cartao)] p-6"
+      data-produto={montagem.vertical}
     >
-      <Logotipo vertical={montagem.vertical} className="-ml-2 h-12 w-auto" />
+      <LogoProduto vertical={montagem.vertical} />
       <figcaption className="mt-2 text-sm font-medium text-[var(--texto-2)]">{montagem.titulo}</figcaption>
       <ul className="mt-5 grid grid-cols-6 gap-1.5">
         {montagem.pecas.map((p) => (
           <li
             key={p.nome}
             className={
-              "flex min-h-[3.5rem] items-end rounded-[7px] px-3 py-2.5 text-sm font-medium leading-tight " +
+              "flex min-h-[3.5rem] items-end rounded-[10px] px-3 py-2.5 text-sm font-medium leading-tight " +
               ESTILO[p.estado]
             }
             style={{ gridColumn: `span ${p.largura}` }}
@@ -117,7 +117,7 @@ export function ComoConstruimos() {
           <div className="max-w-3xl">
             <h2
               id="pecas-titulo"
-              className="text-3xl font-semibold leading-[1.15] tracking-[-0.01em] text-[var(--titulo)] sm:text-4xl"
+              className="text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-[var(--titulo)] sm:text-5xl"
             >
               Montado com peças que já funcionam.
             </h2>
@@ -148,7 +148,7 @@ export function ComoConstruimos() {
       </section>
 
       <section className="container py-16" aria-labelledby="camadas-titulo">
-        <h2 id="camadas-titulo" className="max-w-3xl text-2xl font-semibold text-[var(--titulo)] sm:text-3xl">
+        <h2 id="camadas-titulo" className="max-w-3xl text-2xl font-bold tracking-[-0.025em] text-[var(--titulo)] sm:text-3xl">
           Três camadas, do que é igual ao que é só seu.
         </h2>
         <ol className="mt-8 max-w-3xl divide-y divide-[var(--regua)] border-y border-[var(--regua)]">
@@ -164,7 +164,7 @@ export function ComoConstruimos() {
 
       <section className="border-t border-[var(--regua)] bg-[var(--cartao)] py-16" aria-labelledby="passos-titulo">
         <div className="container">
-          <h2 id="passos-titulo" className="max-w-3xl text-2xl font-semibold text-[var(--titulo)] sm:text-3xl">
+          <h2 id="passos-titulo" className="max-w-3xl text-2xl font-bold tracking-[-0.025em] text-[var(--titulo)] sm:text-3xl">
             Como começa.
           </h2>
           <ol className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
