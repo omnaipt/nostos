@@ -1,0 +1,58 @@
+/* Nostos · a ponte (27-12-2026). "O que havia" e "o que podes fazer com isso".
+   Ficheiro comum a todos os produtos Nostos: copiar tal e qual, ao lado de nostos-tokens.css. Só se aplica numa
+   página com [data-ponte]; sem isso nada muda. O produto escolhe-se em data-vertical, como nos tokens.
+   Regras: a cor viva só onde há algo para fazer; o registo original em letra de máquina e nunca reescrito. */
+
+:root:has([data-ponte]) {
+  --raio-ponte: 20px; --raio-cartao: 16px; --raio-botao: 12px; --raio-campo: 12px; --raio-aviso: 12px;
+  --tinta: #0D2320;
+  --havia-texto: #FFFFFF;
+}
+/* Aqui e não na raiz: é neste elemento que o produto carrega as duas letras. */
+[data-ponte] {
+  --fonte-texto: var(--fonte-ponte, "Host Grotesk"), -apple-system, "Segoe UI", sans-serif;
+  --fonte-titulo: var(--fonte-texto);
+  --fonte-original: var(--fonte-mono, "IBM Plex Mono"), ui-monospace, monospace;
+}
+/* Lado antigo: a cor que cada produto já tinha. Lado novo: a mesma cor, viva. */
+:root[data-vertical="pulse"]:has([data-ponte]) { --havia: #16403C; --agora: #2EE6A6; --agora-suave: #D9F7EC; --agora-suave-esc: #17423A; }
+:root[data-vertical="rest"]:has([data-ponte])  { --havia: #7A2E3A; --agora: #FF8FA3; --agora-suave: #FFE6EA; --agora-suave-esc: #4A2029; }
+:root[data-vertical="urbs"]:has([data-ponte])  { --havia: #1B4F9C; --agora: #7DB0FF; --agora-suave: #E1ECFF; --agora-suave-esc: #1C355C; }
+:root[data-vertical="fire"]:has([data-ponte])  { --havia: #8A3000; --agora: #FF9A4D; --agora-suave: #FFEBDC; --agora-suave-esc: #4D2509; }
+
+:root[data-superficie="site"]:has([data-ponte]) {
+  --fundo: #ECEFF0; --fundo-2: #FFFFFF; --fundo-3: #DFE5E5; --cabecalho: #F5F7F7;
+  --titulo: var(--tinta); --texto: var(--tinta); --texto-2: #4C5A57; --texto-3: #56625F;
+  --regua: #D3DAD8; --borda-controlo: #6F7D7A; --botao: #FFFFFF; --campo: #FFFFFF;
+  --acento: var(--havia); --acento-hover: color-mix(in srgb, var(--havia) 82%, var(--fundo-2)); --acento-texto: #FFFFFF;
+  --realce: var(--agora-suave); --anel-foco: color-mix(in srgb, var(--agora) 55%, transparent);
+  --sombra-cartao: none; --sombra-botao: none;
+}
+:root[data-superficie="produto"]:has([data-ponte]) {
+  --fundo: #0B1413; --fundo-2: #15211F; --fundo-3: #22312E; --cabecalho: #1B2927;
+  --titulo: #F1F5F4; --texto: #F1F5F4; --texto-2: #AEBBB7; --texto-3: #93A29D;
+  --regua: #2C3C38; --borda-controlo: #6C7F79; --botao: #22312E; --campo: #0B1413;
+  --acento: var(--agora); --acento-hover: color-mix(in srgb, var(--agora) 85%, var(--titulo)); --acento-texto: var(--tinta);
+  --realce: var(--agora-suave-esc); --anel-foco: color-mix(in srgb, var(--agora) 40%, transparent);
+  --sombra-cartao: none; --sombra-botao: none;
+}
+
+/* A peça: os dois lados, encostados. O meandro fica só no logótipo, nunca repetido como friso. No telemóvel, um por cima do outro; com espaço, lado a lado. */
+.ponte { container-type: inline-size; border-radius: var(--raio-ponte) var(--raio-ponte) 0 0; overflow: hidden; }
+.ponte-lados { display: grid; }
+.ponte-havia { background: var(--havia); color: var(--havia-texto); padding: 16px 0 18px 16px; min-width: 0; }
+.ponte-origem { margin: 0 16px 0 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+.ponte-original { margin: 6px 16px 0 0; font-family: var(--fonte-original); font-size: 15px; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.ponte-agora { background: var(--agora); color: var(--tinta); padding: 18px 16px 20px; min-width: 0; }
+.ponte .ponte-agora :is(h1, h2) { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 700; letter-spacing: -.01em; color: inherit; overflow-wrap: anywhere; }
+.ponte-agora :is(h1, h2) a { color: inherit; }
+.ponte-agora :is(h1, h2) a:hover { text-decoration: underline; }
+.ponte-frase { margin: 6px 0 8px; font-size: 33px; line-height: 1.06; font-weight: 700; letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere; }
+.ponte-sub { margin: 0; font-size: 15px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+@container (min-width: 620px) {
+  .ponte-lados.dois { grid-template-columns: minmax(230px, 36%) minmax(0, 1fr); min-height: 230px; }
+  .ponte-havia { padding: 24px 0 28px 24px; }
+  .ponte-original { margin-top: 12px; font-size: 16px; -webkit-line-clamp: 7; }
+  .ponte-agora { padding: 24px 28px 28px; }
+  .ponte-frase { font-size: 50px; line-height: 1.02; margin: 12px 0; }
+}

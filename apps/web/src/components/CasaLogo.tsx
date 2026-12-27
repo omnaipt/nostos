@@ -39,7 +39,7 @@ export function CasaLogo({
     <span
       aria-hidden="true"
       style={{ height: size, width: size, fontSize: Math.round(size * 0.44) }}
-      className={`grid shrink-0 select-none place-items-center rounded-[9px] bg-gradient-to-br from-atlantico-500 to-atlantico-900 font-display font-semibold leading-none text-areia-50 ${className}`}
+      className={`grid shrink-0 select-none place-items-center casa-monograma rounded-[9px] bg-gradient-to-br from-atlantico-500 to-atlantico-900 font-display font-semibold leading-none text-areia-50 ${className}`}
     >
       {monogram(name)}
     </span>

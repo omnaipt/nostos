@@ -1,10 +1,12 @@
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { OnboardingForm } from "@/components/onboarding/OnboardingForm";
+import { usePonte } from "@/hooks/use-ponte";
 
 // C3 — Onboarding do restaurante (mesas + turnos). Sucesso => toast + redirect
 // para a Vista de Disponibilidade (ecrã âncora).
 export default function Onboarding() {
+  usePonte();
   const navigate = useNavigate();
   return (
     <div className="container max-w-2xl py-8">

@@ -5,10 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { MarcaPonte } from "@/components/MarcaPonte";
+import { usePonte } from "@/hooks/use-ponte";
 
 // G3 — pedir email de recuperação. Resposta neutra quer o email exista quer
 // não (não revelar contas). O link do email abre /repor-password.
 export default function RecoverPassword() {
+  usePonte();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
@@ -31,7 +34,8 @@ export default function RecoverPassword() {
   };
 
   return (
-    <div className="grid min-h-screen place-items-center bg-muted/30 p-4">
+    <div className="grid min-h-screen content-center justify-items-center gap-6 bg-background p-4">
+      <MarcaPonte alto={56} />
       <Card className="w-full max-w-sm">
         <CardHeader>
           <CardTitle>Recuperar palavra-passe</CardTitle>

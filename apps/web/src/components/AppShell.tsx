@@ -5,16 +5,17 @@ import { useActiveRestaurant } from "@/hooks/use-active-restaurant";
 import { useAuth } from "@/contexts/AuthContext";
 import { useRole } from "@/contexts/RoleContext";
 import { CasaLogo } from "@/components/CasaLogo";
+import { MarcaPonte } from "@/components/MarcaPonte";
+import { usePonte } from "@/hooks/use-ponte";
 import { navForRole, type NavItem } from "@/lib/roles";
 
 // Navegação global do backoffice (auditoria 29-07: o produto estava enterrado
 // em /definicoes atrás de um cartão "Mesas e turnos"; se o dono não encontra,
 // o cliente também não).
 //
-// Pele "Costeiro quente" (29-07): a barra é atlantico-900 (estrutura), o
-// ativo é a ÚNICA pill terracota, e à esquerda vive o bloco da casa
-// (logo/monograma + nome) com o nostos a assinar discreto — o produto é do
-// restaurante.
+// Pele "a ponte" (sprint 07): a barra assenta no chão da página e o ecrã aberto
+// lê-se pelo peso da letra. À esquerda vive o bloco da casa (logo/monograma +
+// nome) com o nostos a assinar discreto: o produto é do restaurante.
 //
 // Nav filtrada por perfil (spec Roles 29-07): o balcão vê Balcão+Clientes, a
 // cozinha vê Ementa+Despensa+Entradas+Inventário, owner/gestor veem tudo.
@@ -25,12 +26,11 @@ import { navForRole, type NavItem } from "@/lib/roles";
 // barra com scroll horizontal.
 
 const linkClass = (isActive: boolean) =>
-  "rounded-full px-3 py-1.5 text-sm transition-colors " +
-  (isActive
-    ? "bg-terracota-600 font-medium text-areia-50"
-    : "text-atlantico-300 hover:bg-atlantico-700 hover:text-areia-50");
+  "inline-flex min-h-11 items-center rounded-full px-3 text-sm transition-colors " +
+  (isActive ? "font-bold text-ink" : "text-ink-muted hover:text-ink");
 
 export function AppShell({ children }: { children: React.ReactNode }) {
+  usePonte();
   const { user, signOut } = useAuth();
   const { data: restaurant } = useActiveRestaurant();
   const { role, isLoading: roleLoading } = useRole();
@@ -43,19 +43,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-40 border-b border-atlantico-700 bg-atlantico-900 text-areia-50 shadow-warm">
-        <div className="container flex h-14 items-center gap-3">
+      <header className="sticky top-0 z-40 bg-background text-ink">
+        <div className="container flex h-16 items-center gap-3">
           <Link
             to="/"
             aria-label="Início"
-            className="flex shrink-0 items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-atlantico-300"
+            className="flex min-h-11 shrink-0 items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <CasaLogo name={restaurant?.name ?? "nostos"} size={30} />
             <span className="hidden flex-col leading-tight sm:flex">
-              <span className="max-w-40 truncate text-sm font-medium">
+              <span className="max-w-40 truncate text-sm font-bold">
                 {restaurant?.name ?? "nostos"}
               </span>
-              <span className="text-[10px] tracking-wide text-atlantico-300">com nostos</span>
+              <span className="text-ink-muted"><MarcaPonte alto={14} /></span>
             </span>
           </Link>
 
@@ -86,7 +86,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={signOut}
               title={user?.email ?? undefined}
-              className="rounded-full px-3 py-1.5 text-sm text-atlantico-300 transition-colors hover:bg-atlantico-700 hover:text-areia-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-atlantico-300"
+              className="rounded-full px-3 py-1.5 text-sm text-ink-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Sair
             </button>
@@ -154,10 +154,10 @@ function DesktopNav({ items }: { items: NavItem[] }) {
       <div
         ref={measureRef}
         aria-hidden
-        className="pointer-events-none absolute left-0 top-0 flex gap-1 opacity-0"
+        className="pointer-events-none absolute inset-x-0 top-0 flex gap-1 overflow-hidden opacity-0 [&>*]:shrink-0"
       >
         {items.map((item) => (
-          <span key={item.to} className="rounded-full px-3 py-1.5 text-sm">
+          <span key={item.to} className="px-3 text-sm font-bold">
             {item.label}
           </span>
         ))}
@@ -184,7 +184,7 @@ function DesktopNav({ items }: { items: NavItem[] }) {
             onBlur={() => window.setTimeout(() => setMoreOpen(false), 120)}
             className={
               "flex items-center gap-1 rounded-full px-3 py-1.5 text-sm transition-colors " +
-              "text-atlantico-300 hover:bg-atlantico-700 hover:text-areia-50"
+              "text-ink-muted hover:text-ink"
             }
           >
             Mais
@@ -193,7 +193,7 @@ function DesktopNav({ items }: { items: NavItem[] }) {
           {moreOpen && (
             <div
               role="menu"
-              className="absolute right-0 top-full z-50 mt-1 min-w-44 rounded-md border border-atlantico-700 bg-atlantico-900 p-1 shadow-warm"
+              className="absolute right-0 top-full z-50 mt-1 min-w-44 rounded-md border bg-card p-1 shadow-lg"
             >
               {overflow.map((item) => (
                 <NavLink
@@ -203,10 +203,8 @@ function DesktopNav({ items }: { items: NavItem[] }) {
                   role="menuitem"
                   onClick={() => setMoreOpen(false)}
                   className={({ isActive }) =>
-                    "block rounded px-3 py-1.5 text-sm transition-colors " +
-                    (isActive
-                      ? "bg-terracota-600 font-medium text-areia-50"
-                      : "text-atlantico-300 hover:bg-atlantico-700 hover:text-areia-50")
+                    "block rounded px-3 py-2 text-sm transition-colors hover:bg-muted " +
+                    (isActive ? "font-bold text-ink" : "text-ink-muted hover:text-ink")
                   }
                 >
                   {item.label}

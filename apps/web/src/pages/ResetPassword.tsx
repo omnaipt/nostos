@@ -8,10 +8,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { MarcaPonte } from "@/components/MarcaPonte";
+import { usePonte } from "@/hooks/use-ponte";
 
 // G3 — definir nova palavra-passe. O link de recuperação do email cria uma
 // sessão (detectSessionInUrl); sem sessão, o link é inválido/expirado.
 export default function ResetPassword() {
+  usePonte();
   const navigate = useNavigate();
   const { session, loading: authLoading } = useAuth();
   const [password, setPassword] = useState("");
@@ -42,7 +45,8 @@ export default function ResetPassword() {
   };
 
   return (
-    <div className="grid min-h-screen place-items-center bg-muted/30 p-4">
+    <div className="grid min-h-screen content-center justify-items-center gap-6 bg-background p-4">
+      <MarcaPonte alto={56} />
       <Card className="w-full max-w-sm">
         <CardHeader>
           <CardTitle>Nova palavra-passe</CardTitle>

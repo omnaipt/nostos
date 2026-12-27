@@ -180,7 +180,7 @@ export default function Availability() {
           <h1 className="font-display text-2xl font-semibold text-atlantico-900">Disponibilidade</h1>
           <p className="text-sm capitalize text-muted-foreground">{formatDateLabel(date)}</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           <Link to="/clientes" className={buttonVariants({ variant: "outline", size: "sm" })}>
             Clientes
           </Link>

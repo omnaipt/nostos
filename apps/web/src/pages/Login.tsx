@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Logotipo } from "@/components/site/SiteChrome";
+import { MarcaPonte } from "@/components/MarcaPonte";
+import { usePonte } from "@/hooks/use-ponte";
 
 // Entrar OU criar conta de convidado.
 //
@@ -65,6 +66,7 @@ function PasswordField({
 }
 
 export default function Login() {
+  usePonte();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   // O link do email de convite traz ?convite=1&email=..., para a pessoa cair
@@ -166,12 +168,10 @@ export default function Login() {
   };
 
   return (
-    <div className="grid min-h-screen place-items-center bg-muted/30 p-4">
+    <div className="grid min-h-screen content-center justify-items-center gap-6 bg-background p-4">
+      <MarcaPonte alto={56} />
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <span className="nostos-site mb-2 block">
-            <Logotipo vertical="rest" className="-ml-2 h-14 w-auto" />
-          </span>
           <CardTitle>{mode === "criar" ? "Criar conta" : "Entrar"}</CardTitle>
         </CardHeader>
         <CardContent>
@@ -200,7 +200,7 @@ export default function Login() {
               value={password}
               onChange={setPassword}
               autoComplete={mode === "criar" ? "new-password" : "current-password"}
-              hint={mode === "criar" ? "Mínimo 8 caracteres." : undefined}
+              hint={mode === "criar" ? "Mínimo 10 caracteres." : undefined}
             />
 
             {mode === "criar" && (

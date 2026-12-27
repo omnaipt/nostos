@@ -1,3 +1,5 @@
+@import "./nostos-ponte.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -93,3 +95,39 @@
   --acento-corps: #C84500;
   --acento: var(--palavra);
 }
+
+/* ── A ponte (sprint 07, 27-12-2026) ─────────────────────────────────────────
+   Pele da aplicação, ligada por usePonte(). As cores de base vêm de nostos-ponte.css; aqui traduzem-se para os
+   nomes que os componentes já usam. Sem [data-ponte] (site, reservas, menu público, impressão) nada muda. */
+@font-face { font-family: "Host Grotesk"; src: url("./fontes/host-grotesk.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("./fontes/plex-mono.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root:has([data-ponte]) {
+  --background: 195 12% 93%; --foreground: 172 46% 9%;
+  --card-foreground: 172 46% 9%;
+  --muted: 180 10% 89%; --muted-foreground: 167 8% 33%;
+  --accent: 180 10% 89%; --accent-foreground: 172 46% 9%;
+  --border: 163 9% 84%; --input: 167 6% 46%; --ring: 351 45% 33%;
+  --radius: 1rem;
+  --status-cancelled-bg: 180 10% 89%; --status-cancelled-fg: 167 8% 33%;
+  --c-areia-50: 255 255 255; --c-areia-100: 236 239 240; --c-areia-200: 223 229 229; --c-areia-300: 211 218 216;
+  --c-atlantico-300: 111 125 122; --c-atlantico-500: 122 46 58; --c-atlantico-700: 122 46 58; --c-atlantico-900: 13 35 32;
+  --c-terracota-100: 255 230 234;
+  --c-ink-default: 13 35 32; --c-ink-muted: 76 90 87; --c-line: 211 218 216;
+  --fonte-app: "Host Grotesk";
+  --t-xs: 0.875rem; --l-xs: 1.2rem; --t-sm: 0.9375rem; --l-sm: 1.35rem;
+  --raio-etiqueta: 10px;
+}
+[data-ponte] .font-display { font-family: inherit; font-weight: 700; letter-spacing: -0.02em; }
+[data-ponte] :is(div, li, ul, section).border-input { border-color: hsl(var(--border)); }
+[data-ponte] h1 { font-weight: 700; font-size: 2.125rem; line-height: 1.1; letter-spacing: -0.03em; }
+[data-ponte] .shadow-warm { box-shadow: none; }
+[data-ponte] .casa-monograma { background: var(--havia); }
+[data-ponte] .bg-background.border-input { background-color: var(--botao); }
+@media (max-width: 767px), (pointer: coarse) {
+  [data-ponte] :is(button, select, input:not([type="checkbox"], [type="radio"]), a[class*="raio-botao"], a.rounded-full) { min-height: 44px; }
+}
+.marca { display: inline-block; font-weight: 700; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
+.marca svg { display: inline-block; vertical-align: baseline; max-width: none; margin: 0 0.035em 0 0; fill: currentColor; }
+.marca-havia { fill: var(--havia); }
+.marca-agora { fill: var(--agora); }

@@ -15,7 +15,10 @@ import { computePantrySummary } from "@/lib/stock";
 import { Skeleton } from "@/components/ui/skeleton";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { MareDivider } from "@/components/MareDivider";
+import { Ponte } from "@/components/Ponte";
+import { usePendingFirst } from "@/hooks/use-pending-first";
+import { isBelowMin } from "@/lib/stock";
+import { lerCasa } from "@/lib/leitura-casa";
 
 // Saudação na voz da casa, por hora do dia (direcção Costeiro 29-07).
 function saudacao(): string {
@@ -79,7 +82,7 @@ export default function Dashboard() {
   const haccpToday = useHaccpServiceDate(restaurant?.id).data;
   const haccpStatusQuery = useHaccpTurnStatus(restaurant?.id, haccpToday);
   const haccpNcQuery = useHaccpNonconformities(restaurant?.id);
-  const { alerts: haccpAlerts } = useHaccpAlerts(restaurant?.id);
+  const { alerts: haccpAlerts, isLoading: haccpLoading } = useHaccpAlerts(restaurant?.id);
   const haccp = React.useMemo(() => {
     const groups = haccpStatusQuery.data ?? [];
     const recorded = groups.reduce((a, g) => a + g.verifiedCount, 0);
@@ -88,14 +91,46 @@ export default function Dashboard() {
     return { recorded, expected, ncOpen };
   }, [haccpStatusQuery.data, haccpNcQuery.data]);
 
+  // A ponte: o registo mais urgente da casa e o que ele quer dizer hoje. Só com tudo lido e sem erros, para nunca
+  // dizer "nada à espera" quando houve uma leitura que falhou.
+  const primeiraQuery = usePendingFirst(restaurant?.id);
+  const leituras = [summaryQuery, primeiraQuery, ingredientsQuery, itemsQuery, variantsQuery, sheetsQuery, sheetLinesQuery, haccpStatusQuery, haccpNcQuery];
+  const falhou = leituras.some((q) => q.isError);
+  const aLer = !falhou && (haccpLoading || leituras.some((q) => q.data === undefined));
+  const casa =
+    !falhou && !aLer && summaryQuery.data
+      ? lerCasa({
+          fuso: restaurant?.timezone ?? "Europe/Lisbon",
+          pendentes: summaryQuery.data.pendingNow,
+          primeira: primeiraQuery.data ?? null,
+          alertas: haccpAlerts,
+          emFalta: (ingredientsQuery.data ?? []).filter(isBelowMin),
+          abaixo: (margins?.rows ?? []).filter((r) => r.belowTarget),
+          alvo: restaurant?.target_margin_pct ?? 65,
+          semana: { reservas: summaryQuery.data.current.total, pessoas: summaryQuery.data.current.pax },
+        })
+      : null;
+  // O alerta que já está em grande não se repete na faixa.
+  const alertasResto = casa?.tema === "haccp" ? haccpAlerts.slice(1) : haccpAlerts;
+
   return (
     <div className="container py-8">
       <header className="mb-6">
-        <h1 className="font-display text-3xl text-atlantico-900">{saudacao()}</h1>
-        <MareDivider className="mt-3" />
+        <h1 className="font-display text-atlantico-900">{saudacao()}</h1>
       </header>
 
-      <HaccpAlertsBanner alerts={haccpAlerts} />
+      {aLer && <Skeleton className="mb-6 h-60 w-full" />}
+      {casa && (
+        <section aria-label="O que está à espera" className="mb-6 rounded-[20px] bg-card">
+          <Ponte havia={casa.havia} titulo={<h2>{casa.titulo}</h2>} frase={casa.frase} sub={casa.sub} />
+          {casa.acao && (
+            <div className="p-4 sm:px-6">
+              <Link to={casa.acao.to} className={buttonVariants({ className: "w-full sm:w-auto" })}>{casa.acao.texto}</Link>
+            </div>
+          )}
+        </section>
+      )}
+      <HaccpAlertsBanner alerts={alertasResto} />
       {(publicUrl || menuUrl || takeawayUrl) && (
         <div className="mb-6 space-y-1 rounded-md border border-input bg-card p-3 text-sm">
           {publicUrl && (

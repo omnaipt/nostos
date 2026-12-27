@@ -107,7 +107,7 @@ export default function Pantry() {
 
   return (
     <div className="container max-w-5xl py-8">
-      <header className="mb-6 flex items-center justify-between">
+      <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-2xl font-semibold text-atlantico-900">Despensa</h1>
           <p className="text-sm text-muted-foreground">
