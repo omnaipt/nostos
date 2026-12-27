@@ -475,6 +475,36 @@ function Upcoming({
 const inputCls =
   "flex h-12 w-full rounded-[12px] border border-[hsl(var(--brand-pine)/0.2)] bg-[hsl(var(--brand-paper))] px-4 text-base text-[hsl(var(--brand-pine))] placeholder:text-[hsl(var(--brand-pine)/0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-terracotta))]";
 
+interface PedidoRest {
+  nome: string;
+  restaurante: string;
+  telefone: string;
+  email: string;
+  mensagem: string;
+}
+
+/** Envia o pedido pela função pedido-rest, que grava e avisa por email. Se a
+ *  função não responder, grava diretamente: perde-se o aviso, nunca o pedido.
+ *  Devolve null em caso de sucesso, ou o código do erro. */
+async function enviarPedido(p: PedidoRest): Promise<string | null> {
+  const { error } = await supabase.functions.invoke("pedido-rest", { body: p });
+  if (!error) return null;
+  const resposta: unknown = error.context;
+  if (resposta instanceof Response && resposta.status === 422) {
+    const corpo = (await resposta.json().catch(() => null)) as { erro?: string } | null;
+    return corpo?.erro ?? "validacao";
+  }
+  const { error: erroGravacao } = await supabase.rpc("public_create_lead", {
+    p_name: p.nome,
+    p_restaurant_name: p.restaurante,
+    // A RPC converte vazio em null (nullif); os tipos gerados pedem string.
+    p_phone: p.telefone,
+    p_email: p.email,
+    p_message: p.mensagem,
+  });
+  return erroGravacao ? erroGravacao.message : null;
+}
+
 function LeadForm() {
   const [name, setName] = React.useState("");
   const [restaurantName, setRestaurantName] = React.useState("");
@@ -497,20 +527,19 @@ function LeadForm() {
       return;
     }
     setSubmitting(true);
-    const { error } = await supabase.rpc("public_create_lead", {
-      p_name: name.trim(),
-      p_restaurant_name: restaurantName.trim(),
-      // A RPC converte vazio em null (nullif); os tipos gerados pedem string.
-      p_phone: phone.trim(),
-      p_email: email.trim(),
-      p_message: message.trim(),
+    const erro = await enviarPedido({
+      nome: name.trim(),
+      restaurante: restaurantName.trim(),
+      telefone: phone.trim(),
+      email: email.trim(),
+      mensagem: message.trim(),
     });
     setSubmitting(false);
-    if (error) {
+    if (erro) {
       toast.error(
-        error.message.includes("limite_pedidos")
+        erro.includes("limite_pedidos")
           ? "Já recebemos o teu pedido hoje. Falamos em breve."
-          : error.message.includes("email_invalido")
+          : erro.includes("email_invalido")
             ? "Confirma o email."
             : "Não foi possível enviar. Tenta outra vez ou escreve para reservas@nostos.pt.",
       );
