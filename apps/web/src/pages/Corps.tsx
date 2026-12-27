@@ -1,14 +1,16 @@
 import {
   Bloco,
-  CONTACTO,
+  Convite,
   Estado,
   Lista,
   PaginaVertical,
   botaoVivo,
+  contacto,
   textoTopo,
   tituloTopo,
   usePageMeta,
 } from "@/components/site/SiteChrome";
+import { Ponte } from "@/components/site/Ponte";
 import ecra from "@/assets/site/ecra-corps.png";
 import ecraCobertura from "@/assets/site/ecra-corps-cobertura.png";
 import ecraChecklists from "@/assets/site/ecra-corps-checklists.png";
@@ -40,13 +42,24 @@ export default function Corps() {
             que vivem das suas equipas.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={CONTACTO} className={botaoVivo}>
+            <a href={contacto("corps")} className={botaoVivo}>
               Fale connosco
             </a>
           </div>
         </>
       }
     >
+
+      <div className="mt-12">
+        <Ponte
+          origem="Escala de sábado, noite"
+          original={"Escalados: 6\nMínimo do serviço: 7\nFalta: 1 socorrista"}
+          titulo="O que o corps mostra"
+          frase="Três pessoas podem cobrir"
+          detalhe="Com as horas extra que cada uma já leva no ano e o descanso com que fica."
+        />
+        <p className="mt-3 text-sm text-[var(--texto-2)]">Exemplo com dados fictícios.</p>
+      </div>
 
       <figure className="mt-12 lg:-mx-24 xl:-mx-40">
         <img
@@ -156,6 +169,11 @@ export default function Corps() {
           <Estado>Em operação numa brigada industrial em Portugal</Estado>
         </p>
       </Bloco>
+      <Convite
+        vertical="corps"
+        titulo="Quantos turnos ficaram por cobrir no mês passado?"
+        texto="Diga-nos quantas pessoas tem e como faz a escala hoje. Mostramos-lhe o corps com uma equipa parecida com a sua."
+      />
     </PaginaVertical>
   );
 }

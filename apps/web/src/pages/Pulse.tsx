@@ -1,9 +1,11 @@
 import {
   Bloco,
-  CONTACTO,
+  Convite,
   Estado,
   PaginaVertical,
+  Perguntas,
   botaoVivo,
+  contacto,
   textoTopo,
   tituloTopo,
   usePageMeta,
@@ -32,7 +34,7 @@ export default function Pulse() {
             módulos de que a sua equipa precisa para vender mais depressa e decidir com melhores dados.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={CONTACTO} className={botaoVivo}>
+            <a href={contacto("pulse")} className={botaoVivo}>
               Fale connosco
             </a>
           </div>
@@ -51,6 +53,24 @@ export default function Pulse() {
         <figcaption className="mt-3 text-sm text-[var(--texto-2)]">Exemplo com dados fictícios.</figcaption>
       </figure>
 
+      <Perguntas
+        titulo="Perguntas que uma equipa comercial faz todas as semanas"
+        itens={[
+          ["Quanto vale o que temos em aberto?", "O pulse soma as oportunidades por fase, da primeira conversa à adjudicação."],
+          ["Que contratos acabam a seguir?", "Os contratos ficam ao lado do cliente, com os que estão para renovar em destaque."],
+          ["Quem serve hoje este cliente?", "A concorrência fica registada por cliente, com o valor anual de cada operador."],
+          ["Onde estão os nossos clientes?", "Clientes e oportunidades num mapa, para preparar visitas e ver zonas por trabalhar."],
+        ]}
+      />
+
+      <Bloco titulo="Como se monta o seu">
+        <p>
+          Começamos pela forma como a sua equipa vende: as fases, os documentos e as palavras que já
+          usa. A partir daí escolhemos os módulos e deixamos de fora o que não interessa. Quem vende
+          por concurso não precisa do mesmo ecrã que quem vende por telefone.
+        </p>
+      </Bloco>
+
       <Bloco titulo="Em desenvolvimento, o pacote para agentes de telecomunicações">
         <p>
           Com a JMSoares, agente MEO Empresas, o pulse cruza todos os meses o mapa de comissões com
@@ -65,6 +85,11 @@ export default function Pulse() {
         </p>
         <p className="mt-3">Fazemos poucos arranques por ano e acompanhamos cada um.</p>
       </Bloco>
+      <Convite
+        vertical="pulse"
+        titulo="Como é que a sua equipa vende hoje?"
+        texto="Conte-nos em duas frases, mesmo que a resposta seja uma folha de cálculo partilhada. Dizemos-lhe o que o pulse faria com ela."
+      />
     </PaginaVertical>
   );
 }

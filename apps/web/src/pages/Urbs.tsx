@@ -1,13 +1,16 @@
 import {
   Bloco,
+  Convite,
   Estado,
   Lista,
   PaginaVertical,
+  Perguntas,
   botaoVivo,
   textoTopo,
   tituloTopo,
   usePageMeta,
 } from "@/components/site/SiteChrome";
+import { Ponte } from "@/components/site/Ponte";
 import ecraUrbs from "@/assets/site/ecra-urbs.png";
 
 // nostos.pt/urbs: página curta, do tamanho do que já se pode afirmar.
@@ -46,6 +49,27 @@ export default function Urbs() {
       }
     >
 
+      <div className="mt-12">
+        <Ponte
+          origem="Email da câmara, 4 de janeiro"
+          original={"Pedido de aperfeiçoamento.\nFalta o termo de responsabilidade.\nPrazo: 10 dias úteis."}
+          titulo="O que o urbs regista"
+          frase="Responder até 18 de janeiro"
+          detalhe="O pedido fica no processo certo, com o prazo contado e quem tem de agir."
+        />
+        <p className="mt-3 text-sm text-[var(--texto-2)]">Exemplo com dados fictícios.</p>
+      </div>
+
+      <Perguntas
+        titulo="O que um atelier precisa de saber à segunda-feira"
+        itens={[
+          ["Que prazo acaba primeiro?", "A carteira mostra o prazo mais próximo de cada processo e os que terminam em três dias."],
+          ["De quem estamos à espera?", "Cada processo diz se está do lado do gabinete ou da câmara."],
+          ["O que ficou esquecido?", "Os processos sem movimento há mais de 30 dias aparecem à parte."],
+          ["Está tudo pronto para submeter?", "O projeto é verificado contra as regras do concelho e os elementos instrutórios. O atelier confirma e assina."],
+        ]}
+      />
+
       <figure className="mt-12">
         <img
           src={ecraUrbs}
@@ -80,6 +104,11 @@ export default function Urbs() {
         </p>
         <p className="mt-3">No máximo 100 € por mês, sem limite de processos.</p>
       </Bloco>
+      <Convite
+        vertical="urbs"
+        titulo="Quantos processos tem em curso?"
+        texto="Se estão numa folha de cálculo, é por aí que começamos: o urbs importa-a e devolve-lhe os prazos."
+      />
     </PaginaVertical>
   );
 }

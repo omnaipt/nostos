@@ -9,7 +9,8 @@ import { LOGOS } from "./logotipos";
 
 export type Vertical = "rest" | "urbs" | "pulse" | "corps";
 
-export const CONTACTO = "mailto:hello@omnai.pt";
+// O contacto faz-se no formulário de omnai.pt, que entra no CRM; o assunto chega preenchido.
+export const contacto = (produto?: Vertical) => `https://omnai.pt/${produto ? `?assunto=${produto}` : ""}#convite`;
 
 export const botaoPrincipal =
   "inline-flex items-center justify-center rounded-[12px] bg-[var(--acento)] px-6 py-3 text-base font-semibold text-[var(--acento-texto)] transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--acento)] focus-visible:ring-offset-2";
@@ -153,13 +154,17 @@ export function Rodape({ produto }: { produto?: Vertical }) {
         <p>
           nostos é uma marca da Omnai Consulting, Lda. · NIPC 519270592 · Rua dos Janotas 12, 3.º B,
           2715-094 Pero Pinheiro ·{" "}
-          <a className="underline underline-offset-2" href={CONTACTO}>
+          <a className="underline underline-offset-2" href="mailto:hello@omnai.pt">
             hello@omnai.pt
           </a>{" "}
           ·{" "}
           <a className="underline underline-offset-2" href="https://omnai.pt">
             omnai.pt
-          </a>
+          </a>{" "}
+          ·{" "}
+          <Link className="underline underline-offset-2" to="/privacidade">
+            Política de privacidade
+          </Link>
         </p>
       </div>
     </footer>
@@ -212,6 +217,36 @@ export function PaginaVertical({
       </main>
       <Rodape produto={vertical} />
     </div>
+  );
+}
+
+// Perguntas que o produto responde: a pergunta em destaque, a resposta ao lado.
+export function Perguntas({ titulo, itens }: { titulo: string; itens: [string, string][] }) {
+  return (
+    <section className="mt-16">
+      <h2 className="text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-[var(--titulo)] text-balance sm:text-4xl">{titulo}</h2>
+      <dl className="mt-6 divide-y divide-[var(--regua)] border-y border-[var(--regua)]">
+        {itens.map(([pergunta, resposta]) => (
+          <div key={pergunta} className="grid gap-x-8 gap-y-1 py-5 sm:grid-cols-2">
+            <dt className="text-lg font-semibold leading-snug text-[var(--titulo)]">{pergunta}</dt>
+            <dd className="leading-relaxed">{resposta}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+// Convite no fim de cada página de produto.
+export function Convite({ vertical, titulo, texto }: { vertical: Vertical; titulo: string; texto: string }) {
+  return (
+    <section className="mt-16 rounded-[20px] bg-[var(--havia)] px-6 py-10 text-white sm:px-12 sm:py-12">
+      <h2 className="text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-balance sm:text-4xl">{titulo}</h2>
+      <p className="mt-4 text-lg leading-relaxed">{texto}</p>
+      <a href={contacto(vertical)} className={botaoVivo + " mt-7"}>
+        Fale connosco
+      </a>
+    </section>
   );
 }
 

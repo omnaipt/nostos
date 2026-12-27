@@ -7,6 +7,7 @@ import { metaAtual } from "@/components/site/SiteChrome";
 import Corps from "@/pages/Corps";
 import Landing from "@/pages/Landing";
 import Marca from "@/pages/Marca";
+import Privacidade from "@/pages/Privacidade";
 import Pulse from "@/pages/Pulse";
 import Urbs from "@/pages/Urbs";
 
@@ -14,6 +15,7 @@ const PAGINAS = [
   { caminho: "/", nome: "nostos", Pagina: Marca },
   { caminho: "/rest", nome: "rest", Pagina: Landing },
   { caminho: "/urbs", nome: "urbs", Pagina: Urbs },
+  { caminho: "/privacidade", nome: "privacidade", Pagina: Privacidade },
   { caminho: "/pulse", nome: "pulse", Pagina: Pulse },
   ...(__NOSTOS_CORPS__ ? [{ caminho: "/corps", nome: "corps", Pagina: Corps }] : []),
 ];

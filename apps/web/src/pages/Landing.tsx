@@ -85,7 +85,7 @@ export default function Landing() {
       data-produto="rest"
     >
       {/* Cabeçalho e topo no mesmo molde das outras verticais (14-11-2026). */}
-      <CabecalhoVertical vertical="rest" entrar={{ href: "/login", interno: true }} />
+      <CabecalhoVertical vertical="rest" entrar={{ href: "/inicio", interno: true }} />
 
       <TopoProduto>
         <h1 className={tituloTopo}>O sistema operativo do teu restaurante.</h1>
@@ -391,6 +391,10 @@ export default function Landing() {
           <p className="max-w-xl text-xs leading-relaxed text-[hsl(var(--brand-pine-soft))]">
             O nostos é um produto da OMNAI Consulting, Lda · NIPC 519270592 · Rua dos Janotas 12,
             3.º B, 2715-094 Pero Pinheiro, Portugal · hello@omnai.pt ·{" "}
+            <Link className="underline underline-offset-2" to="/privacidade">
+              Política de privacidade
+            </Link>{" "}
+            ·{" "}
             <a className="underline underline-offset-2 hover:text-[hsl(var(--brand-terracotta))]" href="https://www.omnai.pt">
               omnai.pt
             </a>
@@ -592,7 +596,10 @@ function LeadForm() {
         {submitting ? "A enviar..." : "Pedir demonstração"}
       </CtaPrimary>
       <p className="text-center text-xs text-[hsl(var(--brand-pine-soft))]">
-        Sem compromisso. Usamos o contacto só para falar contigo sobre o nostos.
+        Sem compromisso. Usamos o contacto só para falar contigo sobre o nostos.{" "}
+        <Link to="/privacidade" className="underline underline-offset-2">
+          Política de privacidade
+        </Link>
       </p>
     </form>
   );

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { CONTACTO, LogoProduto, botaoPrincipal } from "@/components/site/SiteChrome";
+import { contacto, LogoProduto, botaoPrincipal } from "@/components/site/SiteChrome";
 
 // Página da marca, depois dos produtos: como cada produto é montado com peças
 // que já existem (pedido do David, 15-11-2026). Textos por aprovar.
@@ -179,7 +179,7 @@ export function ComoConstruimos() {
           <p className="mt-10 max-w-3xl text-lg leading-relaxed">
             Fazemos poucos arranques por ano e acompanhamos cada um.
           </p>
-          <a href={CONTACTO} className={botaoPrincipal + " mt-6"}>
+          <a href={contacto()} className={botaoPrincipal + " mt-6"}>
             Fale connosco
           </a>
         </div>

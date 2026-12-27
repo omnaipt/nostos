@@ -16,25 +16,28 @@ import { ComoConstruimos } from "@/components/site/ComoConstruimos";
 // vertical. Textos aprovados a 13-11-2026. O conteúdo de restaurantes vive em
 // /rest. A entrada do nostos corps só existe em builds a partir de 01-12-2026.
 
-type Entrada = { vertical: Vertical; paraQuem: string; linha: string; estado: string };
+type Entrada = { vertical: Vertical; paraQuem: string; linha: string; faz: string; estado: string };
 
 const ENTRADAS: Entrada[] = [
   {
     vertical: "rest",
     paraQuem: "Restaurantes",
-    linha: "Reservas sem comissões, menu digital e custo real de cada prato",
+    linha: "Sabe quanto lhe custa o prato que mais vende?",
+    faz: "Reservas sem comissões, menu digital e custo real de cada prato.",
     estado: "Restaurantes fundadores: 49 € por mês no primeiro ano",
   },
   {
     vertical: "urbs",
     paraQuem: "Ateliers de arquitetura",
-    linha: "Processos de licenciamento com prazos, pedidos e verificação",
+    linha: "Que prazo da câmara acaba primeiro?",
+    faz: "Processos de licenciamento com prazos, pedidos e verificação.",
     estado: "Em teste com gabinetes",
   },
   {
     vertical: "pulse",
     paraQuem: "Equipas comerciais",
-    linha: "O CRM montado à volta da forma como a sua empresa vende",
+    linha: "Quanto vale o que a sua equipa tem em aberto?",
+    faz: "O CRM montado à volta da forma como a sua empresa vende.",
     estado: "Em uso na OMNAI e em teste num cliente",
   },
   ...(__NOSTOS_CORPS__
@@ -42,7 +45,8 @@ const ENTRADAS: Entrada[] = [
         {
           vertical: "corps" as const,
           paraQuem: "Operações com pessoas e meios",
-          linha: "Ponto, escalas e equipas de serviços que vivem das suas pessoas",
+          linha: "Que turno de sábado vai ficar por cobrir?",
+          faz: "Ponto, escalas e equipas de serviços que vivem das suas pessoas.",
           estado: "Em operação",
         },
       ]
@@ -79,9 +83,12 @@ export default function Marca() {
             Software que conhece o seu negócio.
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed">
-            Nostos é uma família de produtos. Uns são feitos para um setor, como os restaurantes e os ateliers de arquitetura. Outros são
-            plataformas que se configuram para cada empresa. A base é a mesma em todos; muda o que interessa a cada
-            negócio.
+            Prazos, escalas, reservas, comissões: há trabalho que come horas à sua equipa todas as semanas. Cada
+            produto Nostos parte dos registos que já tem, faz essa parte e mostra o que falta decidir.
+          </p>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[var(--texto-2)]">
+            Uns são feitos para um setor, como os restaurantes e os ateliers de arquitetura. Outros configuram-se para
+            cada empresa.
           </p>
           <a href="#produtos" className={botaoPrincipal + " mt-8"}>
             Ver os produtos
@@ -111,8 +118,9 @@ export default function Marca() {
               >
                 <LogoProduto vertical={e.vertical} escuro />
                 <p className="mt-6 text-sm font-medium">{e.paraQuem}</p>
-                <p className="mt-1 text-2xl font-semibold leading-tight tracking-[-0.02em] text-balance">{e.linha}</p>
-                <p className="mt-4 text-sm">{e.estado}</p>
+                <p className="mt-1 text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-balance">{e.linha}</p>
+                <p className="mt-4 leading-relaxed">{e.faz}</p>
+                <p className="mt-2 text-sm">{e.estado}</p>
                 <span className="mt-auto pt-8 font-semibold underline decoration-[var(--agora)] decoration-2 underline-offset-[6px] group-hover:decoration-4">
                   Ver nostos {e.vertical}
                 </span>

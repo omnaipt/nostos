@@ -7,14 +7,14 @@ import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { RoleGate } from "@/components/RoleGate";
 import { AppShell } from "@/components/AppShell";
 import { RoleProvider, useRole } from "@/contexts/RoleContext";
-import { homeForRole } from "@/lib/roles";
+import { INICIO, homeForRole } from "@/lib/roles";
 import Login from "@/pages/Login";
 import Dashboard from "@/pages/Dashboard";
 import Landing from "@/pages/Landing";
 import Marca from "@/pages/Marca";
 import Urbs from "@/pages/Urbs";
 import Pulse from "@/pages/Pulse";
-import { useAuth } from "@/contexts/AuthContext";
+import Privacidade from "@/pages/Privacidade";
 import Onboarding from "@/pages/Onboarding";
 import Availability from "@/pages/Availability";
 import Balcao from "@/pages/Balcao";
@@ -52,31 +52,29 @@ const queryClient = new QueryClient();
 // Com a constante a false, a página nem chega ao bundle.
 const Corps = __NOSTOS_CORPS__ ? lazy(() => import("@/pages/Corps")) : null;
 
-// Raiz condicionada pela sessão: anónimo vê a página da marca (a landing de
-// restaurantes passou para /rest a 13-11-2026); membro vê o Início do
-// seu perfil. owner/gestor → Dashboard; balcão → /balcao; cozinha → /ementa
-// (spec Roles 29-07). Sem redirect para owner/gestor (não parte bookmarks).
-function HomeGate() {
-  const { user, loading } = useAuth();
-  if (loading) return null;
-  if (!user) return <Marca />;
+// A raiz mostra sempre a página da marca, com ou sem sessão (David, 02-12 e
+// 27-12-2026). O Início da aplicação de restaurantes vive em /inicio:
+// owner/gestor → Dashboard; balcão → /balcao; cozinha → /ementa (spec Roles 29-07).
+function Inicio() {
   return (
-    <RoleProvider>
-      <AppShell>
-        <RoleHome />
-      </AppShell>
-    </RoleProvider>
+    <ProtectedRoute>
+      <RoleProvider>
+        <AppShell>
+          <RoleHome />
+        </AppShell>
+      </RoleProvider>
+    </ProtectedRoute>
   );
 }
 
 function RoleHome() {
   const { role, isLoading } = useRole();
   const navigate = useNavigate();
-  const home = isLoading ? "/" : homeForRole(role);
+  const home = isLoading ? INICIO : homeForRole(role);
   useEffect(() => {
-    if (!isLoading && home !== "/") navigate(home, { replace: true });
+    if (!isLoading && home !== INICIO) navigate(home, { replace: true });
   }, [isLoading, home, navigate]);
-  if (isLoading || home !== "/") return null;
+  if (isLoading || home !== INICIO) return null;
   return <Dashboard />;
 }
 
@@ -123,8 +121,9 @@ export default function App() {
                 }
               />
             )}
-            {/* Raiz: página da marca para anónimos, Dashboard para membros (S4). */}
-            <Route path="/" element={<HomeGate />} />
+            <Route path="/privacidade" element={<Privacidade />} />
+            <Route path="/" element={<Marca />} />
+            <Route path={INICIO} element={<Inicio />} />
             <Route path="/disponibilidade" element={<Backoffice><Availability /></Backoffice>} />
             <Route path="/balcao" element={<Backoffice><Balcao /></Backoffice>} />
             <Route path="/clientes" element={<Backoffice><Customers /></Backoffice>} />
