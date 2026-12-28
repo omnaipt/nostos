@@ -39,25 +39,27 @@ interface ThemeDef {
 // Nota de contraste (AA): fg de texto corrido nunca abaixo de 4.5:1 sobre o
 // bg do tema; estados semânticos nos escuros usam variantes claras.
 export const THEMES: Record<ThemeSlug, ThemeDef> = {
+  // Valor por omissão. O slug fica "costeiro" (coluna e restaurantes existentes); desde
+  // 28-12-2026 leva as cores da ponte nostos: fundo cinza claro, tinta e o vinho do Rest.
   costeiro: {
-    label: "Costeiro",
-    hint: "areia, atlântico e terracota — a assinatura nostos",
-    preview: { bg: "#FAF5EC", hero: "#16303F", accent: "#B4502A", ink: "#2A2723" },
-    accentHex: "#B4502A",
+    label: "Nostos",
+    hint: "cinza claro, tinta e vinho, a assinatura nostos",
+    preview: { bg: "#ECEFF0", hero: "#7A2E3A", accent: "#7A2E3A", ink: "#0D2320" },
+    accentHex: "#7A2E3A",
     vars: {
-      "--background": "39 58% 95%",
-      "--foreground": "34 9% 15%",
+      "--background": "195 12% 93%",
+      "--foreground": "172 46% 9%",
       "--card": "0 0% 100%",
-      "--card-foreground": "34 9% 15%",
-      "--muted": "39 47% 90%",
-      "--muted-foreground": "30 9% 40%",
-      "--border": "37 32% 84%",
-      "--input": "37 32% 84%",
-      "--primary": "17 62% 44%",
-      "--primary-foreground": "43 64% 98%",
-      "--ring": "200 27% 60%",
-      "--hero-bg": "202 48% 17%",
-      "--hero-fg": "43 64% 98%",
+      "--card-foreground": "172 46% 9%",
+      "--muted": "180 10% 89%",
+      "--muted-foreground": "167 8% 33%",
+      "--border": "163 9% 84%",
+      "--input": "167 6% 46%",
+      "--primary": "351 45% 33%",
+      "--primary-foreground": "0 0% 100%",
+      "--ring": "351 45% 33%",
+      "--hero-bg": "351 45% 33%",
+      "--hero-fg": "0 0% 100%",
       "--warn-fg": "37 69% 32%",
       "--status-seated-fg": "148 30% 30%",
     },

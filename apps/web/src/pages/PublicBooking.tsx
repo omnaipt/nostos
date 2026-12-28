@@ -22,7 +22,8 @@ import {
 import { CasaLogo } from "@/components/CasaLogo";
 import { themeStyle } from "@/lib/themes";
 import { todayServiceDate } from "@/lib/service-date";
-import { Logotipo } from "@/components/site/SiteChrome";
+import { MarcaPonte } from "@/components/MarcaPonte";
+import { ligacaoParaMarca } from "@/lib/dominios";
 import {
   detectLang,
   formatPriceCentsI18n,
@@ -470,12 +471,12 @@ function PublicShell({
     <div
       lang={lang}
       style={style}
-      className="grid min-h-screen place-items-center bg-background p-4 text-foreground"
+      className="ponte-publica grid min-h-screen place-items-center bg-background p-4 text-foreground"
     >
       <div className="flex w-full flex-col items-center gap-4">
         {children}
         <p className="text-xs text-muted-foreground">
-          {t(lang, "assinaturaReservas")} <span className="nostos-site inline-block align-middle"><Logotipo vertical="rest" className="ml-1 inline h-8 w-auto" /></span>
+          {t(lang, "assinaturaReservas")} <a href={ligacaoParaMarca("/rest")} className="nostos-site ml-1 inline-block align-middle text-foreground" data-produto="rest"><MarcaPonte alto={18} /></a>
         </p>
       </div>
     </div>

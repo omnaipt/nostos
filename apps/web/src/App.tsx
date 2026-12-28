@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate, useNavigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { destinoCorreto, ladoDoHost } from "@/lib/dominios";
 import { Toaster } from "sonner";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
@@ -94,11 +95,28 @@ function Backoffice({ children }: { children: React.ReactNode }) {
   );
 }
 
+// rest.nostos.pt abre na aplicação; nostos.pt e as pré-visualizações abrem na marca.
+function Raiz() {
+  return ladoDoHost(window.location.host) === "rest" ? <Navigate to={INICIO} replace /> : <Marca />;
+}
+
+// Navegação dentro da SPA que atravesse de lado (ex.: "Entrar" em nostos.pt) sai para o
+// domínio certo. Os pedidos diretos já chegam redirecionados pelo vercel.json.
+function GuardaDominio() {
+  const { pathname, search, hash } = useLocation();
+  const destino = destinoCorreto(window.location.host, pathname, search + hash);
+  useEffect(() => {
+    if (destino) window.location.replace(destino);
+  }, [destino]);
+  return null;
+}
+
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <BrowserRouter basename={import.meta.env.BASE_URL}>
+          <GuardaDominio />
           <Routes>
             <Route path="/login" element={<Login />} />
             <Route path="/onboarding" element={<Onboarding />} />
@@ -122,7 +140,7 @@ export default function App() {
               />
             )}
             <Route path="/privacidade" element={<Privacidade />} />
-            <Route path="/" element={<Marca />} />
+            <Route path="/" element={<Raiz />} />
             <Route path={INICIO} element={<Inicio />} />
             <Route path="/disponibilidade" element={<Backoffice><Availability /></Backoffice>} />
             <Route path="/balcao" element={<Backoffice><Balcao /></Backoffice>} />

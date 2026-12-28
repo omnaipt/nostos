@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MarcaPonte } from "@/components/MarcaPonte";
 import { usePonte } from "@/hooks/use-ponte";
+import { origemDoRest } from "@/lib/dominios";
 
 // G3 — pedir email de recuperação. Resposta neutra quer o email exista quer
 // não (não revelar contas). O link do email abre /repor-password.
@@ -22,7 +23,7 @@ export default function RecoverPassword() {
     setLoading(true);
     setError(undefined);
     const { error: err } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/repor-password`,
+      redirectTo: `${origemDoRest()}/repor-password`,
     });
     setLoading(false);
     // Rate limit ou erro de rede: mostramos erro; email inexistente NÃO é erro.

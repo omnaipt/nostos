@@ -152,3 +152,22 @@
 .marca-agora { fill: var(--agora); }
 .marca-media { fill: var(--agora-media); }
 [data-superficie="produto"] .marca-media { fill: var(--agora); }
+
+/* ── A ponte nas páginas dos clientes (28-12-2026) ───────────────────────────
+   Reservas (/r), menu (/m) e take-away (/m/…/levar). As cores são do tema que o
+   restaurante escolheu (lib/themes.ts); a ponte dá a letra, a geometria e o tamanho de
+   toque. Sem pílulas: etiquetas e chips com 10 px, botões e campos com 12 px. */
+.ponte-publica {
+  --radius: 1rem;
+  font-family: "Host Grotesk", -apple-system, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.ponte-publica .font-display { font-family: inherit; font-weight: 700; letter-spacing: -0.02em; }
+.ponte-publica h1 { font-weight: 700; letter-spacing: -0.03em; }
+.ponte-publica h2 { font-weight: 700; letter-spacing: -0.015em; }
+.ponte-publica .rounded-full.border { border-radius: 10px; }
+.ponte-publica :is(.rounded-\[9px\], .rounded-md) { border-radius: 12px; }
+.ponte-publica .rounded-lg { border-radius: 16px; }
+@media (max-width: 767px), (pointer: coarse) {
+  .ponte-publica :is(button, select, input:not([type="checkbox"], [type="radio"]), a.rounded-\[9px\]) { min-height: 44px; }
+}

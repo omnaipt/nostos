@@ -4,7 +4,7 @@
 // projeto, de propósito (ver send-invite-email). Pública por desenho (verify_jwt = false).
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 
-const ORIGENS = new Set(['https://nostos.pt', 'https://www.nostos.pt']);
+const ORIGENS = new Set(['https://nostos.pt', 'https://www.nostos.pt', 'https://rest.nostos.pt']);
 const PREVIA = /^https:\/\/nostos-[a-z0-9-]+-omnai1\.vercel\.app$/;
 
 const cap = (v: unknown, n: number) => (typeof v === 'string' ? v.trim().slice(0, n) : '');

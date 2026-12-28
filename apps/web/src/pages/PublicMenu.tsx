@@ -13,7 +13,8 @@ import { SommelierWidget } from "@/components/public/SommelierWidget";
 import { CasaLogo } from "@/components/CasaLogo";
 import { isWineCategory } from "@/lib/sommelier";
 import { themeStyle } from "@/lib/themes";
-import { Logotipo } from "@/components/site/SiteChrome";
+import { MarcaPonte } from "@/components/MarcaPonte";
+import { ligacaoParaMarca } from "@/lib/dominios";
 import {
   allergenLabel,
   detectLang,
@@ -134,7 +135,7 @@ export default function PublicMenu() {
             <CasaLogo name={restaurant.name} logoUrl={restaurant.logo_url} size={48} />
             <div className="min-w-0">
               <h1 className="truncate font-display text-2xl font-semibold">{restaurant.name}</h1>
-              <p className="text-xs uppercase tracking-[0.18em] opacity-75">{t(lang, "menu")}</p>
+              <p className="text-sm opacity-80">{t(lang, "menu")}</p>
             </div>
             <LangPicker
               lang={lang}
@@ -408,13 +409,13 @@ function MenuShell({
   return (
     // `lang` no root para o leitor de ecrã e a tradução do browser saberem em
     // que idioma está a página, que já não é sempre português.
-    <div lang={lang} style={style} className="min-h-screen bg-background text-foreground">
+    <div lang={lang} style={style} className="ponte-publica min-h-screen bg-background text-foreground">
       {hero}
       <div className="p-4">
         <div className="mx-auto flex w-full max-w-lg flex-col items-center gap-6 py-6">
           {children}
           <p className="text-xs text-muted-foreground">
-            {t(lang, "assinatura")} <span className="nostos-site inline-block align-middle"><Logotipo vertical="rest" className="ml-1 inline h-8 w-auto" /></span>
+            {t(lang, "assinatura")} <a href={ligacaoParaMarca("/rest")} className="nostos-site ml-1 inline-block align-middle text-foreground" data-produto="rest"><MarcaPonte alto={18} /></a>
           </p>
         </div>
       </div>

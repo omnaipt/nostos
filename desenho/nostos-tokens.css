@@ -1,0 +1,118 @@
+/* Sistema Nostos · tokens
+   Marca-chapéu da OMNAI. Verticais: urbs, rest, pulse, fire.
+   Ficheiro comum a todos os produtos Nostos (revisto a 13-11-2026). Copiar tal e qual; não editar por produto.
+   O meandro e o descritor assumem a cor da vertical. A palavra "nostos" nunca muda. */
+
+:root {
+  /* Constantes da marca */
+  --nostos-verde:      #16403C;  /* palavra "nostos", títulos no claro */
+  --nostos-creme:      #F7F2E8;  /* superfície clara (afinada a 13-11-2026) */
+  --nostos-tinta:      #111918;  /* superfície escura (afinada a 13-11-2026) */
+
+  /* Acentos por vertical, superfície clara */
+  --urbs-acento:       #1B4F9C;
+  --rest-acento:       #7A2E3A;
+  --pulse-acento:      #1E7B6A;   /* pulse (agentes MEO Empresas), decisão 03-11-2026 */
+  --fire-acento:       #C84500;   /* fire (brigadas de bombeiros industriais): laranja de chama, decisão do David a 13-11-2026 */
+
+  /* Acentos por vertical, superfície escura */
+  --urbs-acento-esc:   #4F86D6;
+  --rest-acento-esc:   #C46875;
+  --pulse-acento-esc:  #5FBFA9;
+  --fire-acento-esc:   #FF8A3D;   /* 6,6:1 sobre o cartão escuro */
+
+  /* Estado */
+  --ok:                #2A6B45;
+  --aviso:             #9A6B00;
+  --erro:              #C2352B;
+  --ok-esc:            #7BBF97;
+  --aviso-esc:         #D9AE55;
+  --erro-esc:          #E8837A;
+
+  /* Tipografia. Só Plex Sans — o produto não usa serifa (regra 14-10-2026). */
+  --fonte-texto:   "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --fonte-titulo:  var(--fonte-texto);
+  --num-tabular:   "tnum" 1, "lnum" 1;   /* obrigatório em datas, prazos, áreas e índices */
+
+  /* Escala, base 4 */
+  --e1: 4px;  --e2: 8px;  --e3: 12px; --e4: 16px;
+  --e5: 24px; --e6: 32px; --e7: 48px; --e8: 64px;
+
+  /* Geometria (regra 14-10-2026): cartões a 10px, botões a 7px. */
+  --raio-cartao:   10px;
+  --raio-campo:    7px;
+  --raio-botao:    7px;
+  --raio-aviso:    8px;
+  --raio:          var(--raio-campo);  /* compat: valor neutro para campos/chips */
+  --tracado:       1px;
+}
+
+/* Paleta revista a 13-11-2026 (decisão do David): "B · creme afinado" na superfície clara e "C · escuro em camadas"
+   na escura, como regra para todos os produtos Nostos. Motivo: o contorno dos controlos tinha 1,3 a 1,4:1 contra o
+   fundo; passa a 3:1 ou mais (--borda-controlo), e os níveis de superfície ficam mais afastados. */
+
+/* Superfície escura: escuro em camadas */
+[data-superficie="produto"] {
+  --fundo:        #111918;
+  --fundo-2:      #1C2726;   /* cartões */
+  --fundo-3:      #263432;   /* realce de linha ao passar o rato */
+  --cabecalho:    #212D2B;   /* cabeçalho de tabela */
+  --titulo:       #F2F5F4;
+  --texto:        #F2F5F4;
+  --texto-2:      #A9B6B2;
+  --texto-3:      #84958F;   /* rótulos e metadados discretos */
+  --regua:        #35443F;
+  --borda-controlo: #62766F; /* contorno de botões e campos: 3,7:1 sobre o fundo */
+  --botao:        #263432;   /* botão secundário: mais claro que o fundo */
+  --campo:        #111918;
+  --sombra-cartao: 0 1px 2px rgba(0, 0, 0, .4);
+  --sombra-botao:  none;
+  --estado-ok: var(--ok-esc); --estado-aviso: var(--aviso-esc); --estado-erro: var(--erro-esc);
+  --acento-texto: var(--nostos-tinta);   /* texto sobre o acento */
+  --anel-foco:     rgba(79, 134, 214, .22);
+}
+
+/* Superfície clara: creme afinado */
+[data-superficie="site"] {
+  --fundo:        #F7F2E8;
+  --fundo-2:      #FFFFFF;   /* cartões */
+  --fundo-3:      #EFE8DA;
+  --cabecalho:    #FBF8F2;
+  --titulo:       var(--nostos-verde);
+  --texto:        #1B2A27;   /* texto corrido: mais escuro que o verde da palavra */
+  --texto-2:      #5A645F;
+  --texto-3:      #6F7A75;
+  --regua:        #DDD3C0;
+  --borda-controlo: #8C836F; /* 3,4:1 sobre o fundo */
+  --botao:        #FFFFFF;
+  --campo:        #FFFFFF;
+  --sombra-cartao: 0 1px 2px rgba(22, 64, 60, .07);
+  --sombra-botao:  0 1px 1px rgba(22, 64, 60, .08);
+  --estado-ok: var(--ok); --estado-aviso: var(--aviso); --estado-erro: var(--erro);
+  --acento-texto: #FFFFFF;               /* texto sobre o acento */
+  --anel-foco:     rgba(27, 79, 156, .18);
+}
+
+/* Vertical ativa: acento e o seu estado de hover */
+[data-vertical="urbs"] { --acento: var(--urbs-acento); --acento-hover: #15407F; }
+[data-vertical="rest"] { --acento: var(--rest-acento); --acento-hover: #5E2330; }
+[data-vertical="pulse"] { --acento: var(--pulse-acento); --acento-hover: #176153; }
+[data-vertical="fire"] { --acento: var(--fire-acento); --acento-hover: #A83A00; }
+[data-superficie="produto"][data-vertical="urbs"] { --acento: var(--urbs-acento-esc); --acento-hover: #6A9CE2; }
+[data-superficie="produto"][data-vertical="rest"] { --acento: var(--rest-acento-esc); --acento-hover: #D08390; }
+[data-superficie="produto"][data-vertical="pulse"] { --acento: var(--pulse-acento-esc); --acento-hover: #7CCDBA; }
+[data-superficie="produto"][data-vertical="fire"] { --acento: var(--fire-acento-esc); --acento-hover: #FFA366; }
+
+/* Regras não negociáveis (atualizadas 14-10-2026, alinhadas ao mockup)
+   1. Números sempre tabulares: font-variant-numeric: var(--num-tabular)
+   2. Só Plex Sans; o produto não tem serifa
+   3. Cartões a 10px com sombra discreta; botões e campos a 7px
+   4. Tabela sem linhas verticais; a linha realça ao passar o rato (--fundo-3)
+   5. Estados como etiqueta com ponto de cor
+   6. O acento só em ação, estado ativo e marca. Nunca em texto corrido
+   7. O vermelho de erro nunca é o acento de nenhuma vertical
+   8. Rest: vinho #7A2E3A (decisão 03-11-2026)
+   9. Pulse: verde-água #1E7B6A / #5FBFA9 (decisão 03-11-2026)
+   10. Controlos (botões, campos) com contorno --borda-controlo, nunca --regua; botão secundário preenchido com --botao
+   11. Fire: laranja de chama #C84500 / #FF8A3D (decisão 13-11-2026). Matiz 21 a 24, entre o erro (4) e o aviso (42):
+       os estados levam sempre texto, nunca só cor */

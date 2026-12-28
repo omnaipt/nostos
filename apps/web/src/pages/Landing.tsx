@@ -26,6 +26,7 @@ import {
   useInicioDaPagina,
   usePageMeta,
 } from "@/components/site/SiteChrome";
+import { ligacaoParaRest, origemDoRest } from "@/lib/dominios";
 
 // nostos.pt/rest. Imagem do manual das marcas de dezembro de 2026: tokens de
 // .nostos-site (index.css), Host Grotesk, sem creme, serifa nem meandro.
@@ -85,7 +86,7 @@ export default function Landing() {
       data-produto="rest"
     >
       {/* Cabeçalho e topo no mesmo molde das outras verticais (14-11-2026). */}
-      <CabecalhoVertical vertical="rest" entrar={{ href: "/inicio", interno: true }} />
+      <CabecalhoVertical vertical="rest" entrar={ligacaoParaRest("/inicio")} />
 
       <TopoProduto>
         <h1 className={tituloTopo}>O sistema operativo do teu restaurante.</h1>
@@ -98,7 +99,7 @@ export default function Landing() {
             Quero ser restaurante fundador
           </a>
           <a
-            href="/m/restaurante-saloio-demo"
+            href={`${origemDoRest()}/m/restaurante-saloio-demo`}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center justify-center rounded-[12px] border border-white px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-white hover:text-[var(--havia)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--havia)]"

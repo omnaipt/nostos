@@ -21,7 +21,7 @@ interface Payload {
   slug: string;
   email: string;
   role: string;
-  /** Origem da app (nostos.pt) para montar o link de entrada. */
+  /** Origem da app (rest.nostos.pt) para montar o link de entrada. */
   appUrl?: string;
 }
 
@@ -130,7 +130,7 @@ Deno.serve(async (req: Request) => {
   const restaurantName = (await fetchRestaurantName(payload.slug)) ?? "o restaurante";
   const roleLabel = ROLE_LABEL[payload.role] ?? payload.role;
   const scope = ROLE_SCOPE[payload.role] ?? "acesso à aplicação";
-  const appUrl = (payload.appUrl ?? "https://nostos.pt").replace(/\/+$/, "");
+  const appUrl = (payload.appUrl ?? "https://rest.nostos.pt").replace(/\/+$/, "");
   // O convidado ainda não tem conta nem palavra-passe: o link leva-o
   // directamente ao modo "criar conta", com o endereço do convite preenchido.
   // Tem de ser este endereço, senão o trigger não encontra o convite pendente.

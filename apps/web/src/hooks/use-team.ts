@@ -4,6 +4,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useActiveRestaurant } from "@/hooks/use-active-restaurant";
 import { looseRpc, isMissingContract } from "@/lib/contract-rpc";
 import type { MemberRole } from "@/lib/roles";
+import { origemDoRest } from "@/lib/dominios";
 
 // Gestão de equipa (spec §1) — owner-only. A lista lê-se de restaurant_members
 // (RLS deixa qualquer membro ver os do seu gym) + o meu próprio perfil.
@@ -116,7 +117,7 @@ export function useInviteMember(restaurantId: string | undefined) {
               slug: restaurant.slug,
               email: input.email,
               role: input.role,
-              appUrl: window.location.origin,
+              appUrl: origemDoRest(),
             },
           });
         } catch (e) {

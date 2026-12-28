@@ -5,6 +5,28 @@
   "outputDirectory": "apps/web/dist",
   "redirects": [
     {
+      "source": "/:caminho(login|onboarding|inicio|disponibilidade|balcao|clientes|ementa|definicoes|margens|estatisticas|despensa|entradas|inventario|fecho-dia|haccp|fichas|reservas|recuperar-password|repor-password|r|m|index)/:resto*",
+      "has": [
+        {
+          "type": "host",
+          "value": "nostos.pt"
+        }
+      ],
+      "destination": "https://rest.nostos.pt/:caminho/:resto*",
+      "permanent": false
+    },
+    {
+      "source": "/:caminho(rest|urbs|pulse|corps|fire|privacidade)/:resto*",
+      "has": [
+        {
+          "type": "host",
+          "value": "rest.nostos.pt"
+        }
+      ],
+      "destination": "https://nostos.pt/:caminho/:resto*",
+      "permanent": false
+    },
+    {
       "source": "/fire",
       "destination": "/corps",
       "permanent": false

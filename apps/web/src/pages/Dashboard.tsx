@@ -19,6 +19,7 @@ import { Ponte } from "@/components/Ponte";
 import { usePendingFirst } from "@/hooks/use-pending-first";
 import { isBelowMin } from "@/lib/stock";
 import { lerCasa } from "@/lib/leitura-casa";
+import { origemDoRest } from "@/lib/dominios";
 
 // Saudação na voz da casa, por hora do dia (direcção Costeiro 29-07).
 function saudacao(): string {
@@ -30,13 +31,13 @@ function saudacao(): string {
 
 export default function Dashboard() {
   const { data: restaurant } = useActiveRestaurant();
-  const publicUrl = restaurant?.slug ? `${window.location.origin}/r/${restaurant.slug}` : null;
-  const menuUrl = restaurant?.slug ? `${window.location.origin}/m/${restaurant.slug}` : null;
+  const publicUrl = restaurant?.slug ? `${origemDoRest()}/r/${restaurant.slug}` : null;
+  const menuUrl = restaurant?.slug ? `${origemDoRest()}/m/${restaurant.slug}` : null;
   // Take-away só tem link quando a casa o liga nas Definições (0022); enquanto
   // takeaway_enabled for false, a página pública rejeita as encomendas, por
   // isso mostrar o link seria oferecer uma porta fechada.
   const takeawayUrl = restaurant?.slug && restaurant.takeaway_enabled
-    ? `${window.location.origin}/m/${restaurant.slug}/levar`
+    ? `${origemDoRest()}/m/${restaurant.slug}/levar`
     : null;
   const summaryQuery = useOwnerSummary(restaurant?.id);
 

@@ -24,7 +24,8 @@ import {
   withLang,
   type Lang,
 } from "@/lib/i18n";
-import { Logotipo } from "@/components/site/SiteChrome";
+import { MarcaPonte } from "@/components/MarcaPonte";
+import { ligacaoParaMarca } from "@/lib/dominios";
 import {
   cartCount,
   cartTotalCents,
@@ -313,7 +314,7 @@ export default function PublicTakeaway() {
             <CasaLogo name={restaurant!.name} logoUrl={restaurant!.logo_url} size={44} />
             <div className="min-w-0">
               <h1 className="truncate font-display text-2xl font-semibold">{restaurant!.name}</h1>
-              <p className="text-xs uppercase tracking-[0.18em] opacity-75">
+              <p className="text-sm opacity-80">
                 {t(lang, "encomendarLevar")}
               </p>
             </div>
@@ -517,13 +518,13 @@ function Shell({
   return (
     // `lang` no root para o leitor de ecrã e a tradução do browser saberem em
     // que idioma está a página, que já não é sempre português.
-    <div lang={lang} style={style} className="min-h-screen bg-background text-foreground">
+    <div lang={lang} style={style} className="ponte-publica min-h-screen bg-background text-foreground">
       {hero}
       <div className="grid place-items-center p-4">
         <div className="flex w-full flex-col items-center gap-4 py-4">
           {children}
           <p className="text-xs text-muted-foreground">
-            {t(lang, "assinaturaEncomendas")} <span className="nostos-site inline-block align-middle"><Logotipo vertical="rest" className="ml-1 inline h-8 w-auto" /></span>
+            {t(lang, "assinaturaEncomendas")} <a href={ligacaoParaMarca("/rest")} className="nostos-site ml-1 inline-block align-middle text-foreground" data-produto="rest"><MarcaPonte alto={18} /></a>
           </p>
         </div>
       </div>
