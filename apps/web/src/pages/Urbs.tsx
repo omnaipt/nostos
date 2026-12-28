@@ -17,7 +17,7 @@ import ecraUrbs from "@/assets/site/ecra-urbs.png";
 // Tratamento por você. Textos aprovados a 13-11-2026.
 
 // Endereço atual da aplicação (ainda sem domínio próprio).
-const APP = "https://nostos-urbs.vercel.app";
+const APP = "https://urbs.nostos.pt";
 
 export default function Urbs() {
   usePageMeta(
