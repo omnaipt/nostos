@@ -150,3 +150,5 @@
 .marca svg { display: inline-block; vertical-align: baseline; max-width: none; margin: 0 0.035em 0 0; fill: currentColor; }
 .marca-havia { fill: var(--havia); }
 .marca-agora { fill: var(--agora); }
+.marca-media { fill: var(--agora-media); }
+[data-superficie="produto"] .marca-media { fill: var(--agora); }

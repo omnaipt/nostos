@@ -55,7 +55,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <span className="max-w-40 truncate text-sm font-bold">
                 {restaurant?.name ?? "nostos"}
               </span>
-              <span className="text-ink-muted"><MarcaPonte alto={14} /></span>
+              <span className="text-ink-muted"><MarcaPonte alto={20} /></span>
             </span>
           </Link>
 

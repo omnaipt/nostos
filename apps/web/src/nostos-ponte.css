@@ -14,11 +14,12 @@
   --fonte-titulo: var(--fonte-texto);
   --fonte-original: var(--fonte-mono, "IBM Plex Mono"), ui-monospace, monospace;
 }
-/* Lado antigo: a cor que cada produto já tinha. Lado novo: a mesma cor, viva. */
-:root[data-vertical="pulse"]:has([data-ponte]) { --havia: #16403C; --agora: #2EE6A6; --agora-suave: #D9F7EC; --agora-suave-esc: #17423A; }
-:root[data-vertical="rest"]:has([data-ponte])  { --havia: #7A2E3A; --agora: #FF8FA3; --agora-suave: #FFE6EA; --agora-suave-esc: #4A2029; }
-:root[data-vertical="urbs"]:has([data-ponte])  { --havia: #1B4F9C; --agora: #7DB0FF; --agora-suave: #E1ECFF; --agora-suave-esc: #1C355C; }
-:root[data-vertical="fire"]:has([data-ponte])  { --havia: #8A3000; --agora: #FF9A4D; --agora-suave: #FFEBDC; --agora-suave-esc: #4D2509; }
+/* Lado antigo: a cor que cada produto já tinha. Lado novo: a mesma cor, viva.
+   --agora-media é só para o logótipo pequeno em fundo claro, onde a cor viva se perde e "nostos" se lê "rostos". */
+:root[data-vertical="pulse"]:has([data-ponte]) { --havia: #16403C; --agora: #2EE6A6; --agora-media: #0E9F6E; --agora-suave: #D9F7EC; --agora-suave-esc: #17423A; }
+:root[data-vertical="rest"]:has([data-ponte])  { --havia: #7A2E3A; --agora: #FF8FA3; --agora-media: #D9486A; --agora-suave: #FFE6EA; --agora-suave-esc: #4A2029; }
+:root[data-vertical="urbs"]:has([data-ponte])  { --havia: #1B4F9C; --agora: #7DB0FF; --agora-media: #2F7DEB; --agora-suave: #E1ECFF; --agora-suave-esc: #1C355C; }
+:root[data-vertical="fire"]:has([data-ponte])  { --havia: #8A3000; --agora: #FF9A4D; --agora-media: #E0610F; --agora-suave: #FFEBDC; --agora-suave-esc: #4D2509; }
 
 :root[data-superficie="site"]:has([data-ponte]) {
   --fundo: #ECEFF0; --fundo-2: #FFFFFF; --fundo-3: #DFE5E5; --cabecalho: #F5F7F7;
