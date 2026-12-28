@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="NOSTOS">
-  <rect width="128" height="128" rx="28" fill="#FBF7F0"/>
-  <path d="M 32.0 96.0 L 32.0 32.0 L 96.0 32.0 L 96.0 73.41176470588235 L 54.588235294117645 73.41176470588235 L 54.588235294117645 54.588235294117645 L 77.17647058823529 54.588235294117645" fill="none" stroke="#C08A2B" stroke-width="11.29" stroke-linecap="butt" stroke-linejoin="miter"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><rect width="1024" height="1024" rx="230" fill="#7a2e3a"/><g transform="translate(184.32 184.32) scale(8.6232)"><path fill="#FFFFFF" d="M0 76V0H39V22H24V76Z"/><path fill="#ff8fa3" d="M38 0A38 38 0 0 1 76 38V76H52V36A14 14 0 0 0 38 22Z"/></g></svg>
