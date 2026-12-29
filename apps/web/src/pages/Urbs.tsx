@@ -16,7 +16,7 @@ import ecraUrbs from "@/assets/site/ecra-urbs.png";
 // nostos.pt/urbs: página curta, do tamanho do que já se pode afirmar.
 // Tratamento por você. Textos aprovados a 13-11-2026.
 
-// Endereço atual da aplicação (ainda sem domínio próprio).
+// Endereço da aplicação.
 const APP = "https://urbs.nostos.pt";
 
 export default function Urbs() {
