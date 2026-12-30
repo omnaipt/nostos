@@ -28,35 +28,40 @@ export const ROLE_HINT: Record<MemberRole, string> = {
 // Início da aplicação. Era "/" até 27-12-2026; a raiz passou a ser só a página da marca.
 export const INICIO = "/inicio";
 
-export interface NavItem {
-  to: string;
-  label: string;
-  end?: boolean;
+export interface Separador {
+  rota: string;
+  rotulo: string;
+}
+export interface Menu extends Separador {
+  separadores: Separador[];
 }
 
-// Superset ordenado da navegação do backoffice. Cada role vê um subconjunto.
-const ALL_NAV: NavItem[] = [
-  { to: INICIO, label: "Início", end: true },
-  { to: "/disponibilidade", label: "Reservas" },
-  { to: "/balcao", label: "Balcão" },
-  { to: "/ementa", label: "Ementa" },
-  { to: "/margens", label: "Margens" },
-  { to: "/estatisticas", label: "Estatísticas" },
-  { to: "/despensa", label: "Despensa" },
-  { to: "/entradas", label: "Entradas" },
-  { to: "/inventario", label: "Inventário" },
-  { to: "/haccp", label: "HACCP" },
-  { to: "/fecho-dia", label: "Fecho do dia" },
-  { to: "/clientes", label: "Clientes" },
-  { to: "/definicoes", label: "Definições" },
+const s = (rota: string, rotulo: string): Separador => ({ rota, rotulo });
+const m = (rota: string, rotulo: string, ...separadores: Separador[]): Menu => ({ rota, rotulo, separadores });
+
+// Os menus do backoffice, por ordem (sprint 09). Cada perfil vê os que tem em ALLOWED.
+const MENUS: Menu[] = [
+  m(INICIO, "Hoje"),
+  m("/disponibilidade", "Reservas"),
+  m("/balcao", "Balcão"),
+  m("/clientes", "Clientes"),
+  m("/ementa", "Ementa"),
+  m("/despensa", "Despensa", s("/despensa", "Despensa"), s("/entradas", "Entradas"), s("/inventario", "Inventário")),
+  m("/haccp", "HACCP", s("/haccp", "Hoje"), s("/haccp/recepcao", "Receção"), s("/haccp/nc", "Não conformidades"), s("/haccp/pontos", "Pontos"), s("/haccp/fornecedores", "Fornecedores")),
+  m("/margens", "Resultados", s("/margens", "Margens"), s("/estatisticas", "Estatísticas"), s("/fecho-dia", "Fecho do dia")),
 ];
+
+const DEFINICOES = "/definicoes";
+// O que é de cada pessoa e não de um perfil: a sua conta e a ajuda.
+const DE_TODOS = ["/conta", "/ajuda"];
 
 // Prefixos de rota permitidos por role (spec §1 + prompt B.2). owner e gestor
 // partilham o conjunto de ROTAS; a diferença (equipa/identidade) é gating de
 // CARTÃO dentro de /definicoes, não de rota.
+const TUDO = [INICIO, "/disponibilidade", "/balcao", "/ementa", "/margens", "/estatisticas", "/despensa", "/entradas", "/inventario", "/haccp", "/fecho-dia", "/clientes", DEFINICOES];
 const ALLOWED: Record<MemberRole, string[]> = {
-  owner: ALL_NAV.map((n) => n.to),
-  gestor: ALL_NAV.map((n) => n.to),
+  owner: TUDO,
+  gestor: TUDO,
   balcao: ["/balcao", "/clientes", "/haccp"],
   cozinha: ["/ementa", "/despensa", "/entradas", "/inventario", "/haccp"],
   // Consultor: leitura externa do HACCP e nada mais (contrato §1).
@@ -75,10 +80,49 @@ export function canManagePantry(role: MemberRole): boolean {
   return role === "owner" || role === "gestor" || role === "cozinha";
 }
 
-export function navForRole(role: MemberRole): NavItem[] {
-  const allow = new Set(ALLOWED[role]);
-  return ALL_NAV.filter((n) => allow.has(n.to));
+export function menusDe(role: MemberRole): Menu[] {
+  return MENUS.filter((x) => canAccess(role, x.rota)).map((x) => ({
+    ...x,
+    separadores: x.separadores.filter((y) => canAccess(role, y.rota)),
+  }));
 }
+
+const dentro = (pathname: string, p: string) => pathname === p || pathname.startsWith(p + "/");
+
+// O menu a que pertence um caminho: o próprio ou um dos seus separadores. Definições, conta e pesquisa não acendem nenhum.
+export function menuAtivo(pathname: string): string | null {
+  return MENUS.find((x) => [x, ...x.separadores].some((y) => dentro(pathname, y.rota)))?.rota ?? null;
+}
+
+// Os separadores do menu de um ecrã. Um sozinho não se mostra.
+export function separadoresDe(role: MemberRole, pathname: string): Separador[] {
+  const ativo = menuAtivo(pathname);
+  const l = menusDe(role).find((x) => x.rota === ativo)?.separadores ?? [];
+  return l.length > 1 ? l : [];
+}
+
+// O separador aberto: o de caminho mais longo, para /haccp/nc não acender também /haccp.
+export function separadorAtivo(l: Separador[], pathname: string): string | null {
+  return l.filter((x) => dentro(pathname, x.rota)).sort((a, b) => b.rota.length - a.rota.length)[0]?.rota ?? null;
+}
+
+export const veDefinicoes = (role: MemberRole) => canAccess(role, DEFINICOES);
+
+// Onde este perfil cria uma reserva, se cria: na lista de reservas ou, no balcão, no próprio balcão.
+export function novaReservaDe(role: MemberRole): string | null {
+  const rota = ["/disponibilidade", "/balcao"].find((p) => canAccess(role, p));
+  return rota ? `${rota}?nova=1` : null;
+}
+
+export type Pesquisavel = "clientes" | "reservas" | "pratos" | "ingredientes";
+const PESQUISA: [Pesquisavel, string][] = [
+  ["clientes", "/clientes"],
+  ["reservas", "/disponibilidade"],
+  ["pratos", "/ementa"],
+  ["ingredientes", "/despensa"],
+];
+// Só se pesquisa no que a pessoa pode abrir.
+export const pesquisaDe = (role: MemberRole): Pesquisavel[] => PESQUISA.filter(([, rota]) => canAccess(role, rota)).map(([p]) => p);
 
 // Início efectivo do role: o balcão abre no /balcao (é o seu ecrã de trabalho),
 // a cozinha na Ementa. owner/gestor mantêm o Dashboard em INICIO.
@@ -101,7 +145,6 @@ export function canAccess(role: MemberRole, pathname: string): boolean {
   ) {
     return false;
   }
-  return ALLOWED[role].some((p) =>
-    pathname === p || pathname.startsWith(p + "/"),
-  );
+  if (dentro(pathname, "/pesquisa")) return pesquisaDe(role).length > 0;
+  return [...DE_TODOS, ...ALLOWED[role]].some((p) => dentro(pathname, p));
 }

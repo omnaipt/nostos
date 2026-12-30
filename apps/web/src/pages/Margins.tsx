@@ -1,4 +1,5 @@
 import * as React from "react";
+import { Separadores } from "@/components/barra/Separadores";
 import { Link } from "react-router-dom";
 import { Printer } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
@@ -64,7 +65,7 @@ export default function Margins() {
   }, [itemsQuery.data, variantsQuery.data, sheetsQuery.data, linesQuery.data, ingredientsQuery.data, targetPct]);
 
   return (
-    <div className="container max-w-3xl py-8">
+    <div className="container max-w-5xl py-8 coluna-3xl">
       <header className="mb-6 flex items-center justify-between">
         <div>
           <h1 className="font-display text-2xl font-semibold text-atlantico-900">Margens do menu</h1>
@@ -73,6 +74,7 @@ export default function Margins() {
           </p>
         </div>
       </header>
+      <Separadores nome="Resultados" />
 
       {error && (
         <Card>

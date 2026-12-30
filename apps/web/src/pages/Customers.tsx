@@ -1,7 +1,6 @@
 import * as React from "react";
-import { Link } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { Search, Users } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -9,6 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { CustomerDetailDialog } from "@/components/customers/CustomerDetailDialog";
 import { useActiveRestaurant } from "@/hooks/use-active-restaurant";
 import { useCustomers, useDebouncedValue } from "@/hooks/use-customers";
+import { usePedido } from "@/hooks/use-pedido";
 import type { Customer } from "@/lib/types";
 
 // C6 — Clientes: lista pesquisável (nome/telefone) + ficha em diálogo.
@@ -16,7 +16,8 @@ import type { Customer } from "@/lib/types";
 // este ecrã é leitura + notas persistentes. 4 estados obrigatórios.
 
 export default function Customers() {
-  const [search, setSearch] = React.useState("");
+  const [params] = useSearchParams();
+  const [search, setSearch] = React.useState(params.get("q") ?? "");
   const debouncedSearch = useDebouncedValue(search, 300);
   const [selected, setSelected] = React.useState<Customer | null>(null);
   const [detailOpen, setDetailOpen] = React.useState(false);
@@ -33,13 +34,16 @@ export default function Customers() {
     setDetailOpen(true);
   }
 
+  // A pesquisa da barra traz a ficha a abrir.
+  usePedido("ficha", !!customersQuery.data, (id) => {
+    const c = customers.find((x) => x.id === id);
+    if (c) openDetail(c);
+  });
+
   return (
     <div className="container max-w-2xl py-8">
-      <header className="mb-6 flex items-center justify-between">
+      <header className="mb-6">
         <h1 className="font-display text-2xl font-semibold text-atlantico-900">Clientes</h1>
-        <Link to="/disponibilidade" className={buttonVariants({ variant: "outline", size: "sm" })}>
-          Voltar
-        </Link>
       </header>
 
       <div className="relative mb-4">

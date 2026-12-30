@@ -1,0 +1,153 @@
+/* Nostos · a barra (29-12-2026). Barra de duas linhas, menus em baixo no telemóvel, menu da pessoa e painel de ajuda.
+   Ficheiro comum a todos os produtos Nostos: copiar tal e qual, ao lado de nostos-tokens.css e nostos-ponte.css, e
+   importar depois desses dois. Não editar por produto: mudam as palavras, a cor (data-vertical) e o número de menus.
+   Nenhuma cor escrita à mão: todas vêm dos tokens e da ponte.
+
+   Estrutura: .app > header.nb-topo + nav.nb-menus + main. As duas linhas são irmãs para a primeira poder sair do ecrã
+   enquanto a segunda fica presa.
+
+   Classes:
+   .nb-topo, .nb-linha      linha 1 e o que a centra
+   .nb-marca, .nb-casa      ligação da marca; nome da casa (gabinete, restaurante, equipa)
+   .nb-procura              formulário de pesquisa (.nb-so-movel: só no telemóvel, dentro de um ecrã)
+   .nb-criar                botão de criar (.nb-criar-texto; .nb-criar-aqui: o ecrã já é um formulário de criação)
+   .nb-icone, .nb-lupa      botão só com ícone; pesquisa no telemóvel
+   .nb-ajuda-botao          botão Ajuda (.nb-ajuda-palavra: a palavra, escondida à vista no telemóvel)
+   .nb-pessoa               menu da pessoa (.nb-avatar, .nb-pessoa-nome)
+   .nb-lista                caixa que abre no menu da pessoa e em "Mais"
+   .nb-menus                linha 2 (.nb-menus-dentro, .nb-resto, .nb-mais, .nb-ativo, .nb-numero)
+   .nb-ajuda                painel de ajuda (.nb-ajuda-dentro, .nb-ajuda-topo, .nb-guia)
+   .nb-espera               ecrã de espera, com .nb-espera-titulo, .nb-espera-linha e .nb-espera-bloco
+
+   --nb-fixo: altura da barra presa ao topo, para os elementos que também se prendem (top: calc(var(--nb-fixo, 0px) + …)). */
+
+:is(.nb-topo, .nb-menus, .nb-ajuda, .nb-procura), :is(.nb-topo, .nb-menus, .nb-ajuda, .nb-procura) * { box-sizing: border-box; }
+.app { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.app:has(> .nb-menus) { --nb-fixo: 40px; }
+/* Uma âncora ou um campo com foco não fica debaixo da linha presa. */
+html:has(.nb-menus) { scroll-padding-top: 48px; }
+
+/* ----------------------------------------------------------------- Linha 1 */
+.nb-topo { background: var(--fundo); }
+.nb-linha { max-width: 1180px; height: 52px; margin: 0 auto; padding: 0 var(--e5); display: flex; align-items: center; gap: var(--e3); }
+.nb-marca { flex: none; display: inline-flex; align-items: center; min-height: 44px; }
+.nb-casa { flex: 0 1 auto; min-width: 0; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--texto-2); font-size: 15px; }
+.nb-procura { flex: 1 1 140px; min-width: 120px; margin: 0; }
+.nb-procura input { display: block; width: 100%; min-width: 0; height: 44px; padding: 0 var(--e3); background: var(--campo); color: var(--texto); border: var(--tracado) solid var(--borda-controlo); border-radius: var(--raio-campo); font: inherit; font-size: 15px; }
+.nb-procura input::placeholder { color: var(--texto-3); }
+.nb-procura input:focus { outline: none; border-color: var(--acento); box-shadow: 0 0 0 3px var(--anel-foco); }
+.nb-procura.nb-so-movel { display: none; }
+.nb-criar { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 var(--e4); background: var(--acento); color: var(--acento-texto); border-radius: var(--raio-botao); font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.nb-criar:hover { background: var(--acento-hover); }
+.nb-icone { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 0; background: none; border: none; border-radius: var(--raio-botao); color: var(--texto-2); font: inherit; font-size: 15px; text-decoration: none; cursor: pointer; }
+.nb-icone:hover { color: var(--texto); background: var(--fundo-3); }
+.nb-icone svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nb-ajuda-botao { padding: 0 var(--e2); }
+.nb-lupa { display: none; }
+
+/* ---------------------------------------------------------- Menu da pessoa */
+.nb-pessoa { flex: none; position: relative; }
+.nb-pessoa > summary, .nb-mais > summary { list-style: none; cursor: pointer; }
+.nb-pessoa > summary::-webkit-details-marker, .nb-mais > summary::-webkit-details-marker { display: none; }
+.nb-pessoa > summary { display: inline-flex; align-items: center; justify-content: center; gap: var(--e2); min-width: 44px; min-height: 44px; border-radius: var(--raio-botao); color: var(--texto-2); font-size: 15px; }
+.nb-pessoa > summary:hover, .nb-pessoa[open] > summary { color: var(--texto); }
+.nb-avatar { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--fundo-3); color: var(--texto-2); border: var(--tracado) solid var(--regua); font-size: 14px; font-weight: 600; }
+.nb-pessoa-nome { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nb-lista { position: absolute; right: 0; top: calc(100% + 6px); z-index: 50; width: 250px; max-width: calc(100vw - 32px); padding: var(--e2); background: var(--fundo-2); border: var(--tracado) solid var(--regua); border-radius: var(--raio-cartao); box-shadow: 0 12px 32px color-mix(in srgb, var(--tinta) 35%, transparent); }
+.nb-lista p { margin: 0; padding: var(--e2) var(--e3); border-bottom: var(--tracado) solid var(--regua); overflow-wrap: anywhere; }
+.nb-lista p :is(b, span) { display: block; }
+.nb-lista p span { color: var(--texto-2); font-size: 15px; }
+.nb-lista ul { list-style: none; margin: var(--e1) 0 0; padding: 0; }
+.nb-lista form { margin: 0; }
+.nb-lista :is(a, button) { width: 100%; min-height: 44px; display: flex; align-items: center; padding: 0 var(--e3); background: none; border: none; border-radius: var(--raio-botao); color: var(--texto); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.nb-lista :is(a, button):hover { background: var(--fundo-3); }
+.nb-lista a[aria-current="page"] { font-weight: 700; }
+
+/* ----------------------------------------------------------------- Linha 2 */
+.nb-menus { position: sticky; top: 0; z-index: 40; background: var(--fundo); border-bottom: var(--tracado) solid var(--regua); }
+.nb-menus-dentro { max-width: 1180px; height: 40px; margin: 0 auto; padding: 0 var(--e5); display: flex; gap: var(--e5); }
+.nb-menus-dentro > a, .nb-mais > summary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: var(--texto-2); font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; border-top: 2px solid transparent; }
+.nb-menus-dentro > a:hover, .nb-mais > summary:hover { color: var(--texto); }
+.nb-menus-dentro > a[aria-current="page"], .nb-mais > summary.nb-ativo { color: var(--texto); font-weight: 700; border-bottom-color: var(--acento); }
+.nb-numero { min-width: 20px; padding: 0 6px; border-radius: 10px; background: var(--fundo-3); color: var(--texto); font-size: 13px; line-height: 20px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.nb-mais { display: none; }
+.nb-menus svg { display: none; }
+
+/* --------------------------------------------------------- Painel de ajuda */
+.nb-ajuda { width: min(420px, 100vw); max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: none; border-left: var(--tracado) solid var(--regua); background: var(--fundo-2); color: var(--texto); overflow-y: auto; overscroll-behavior: contain; }
+.nb-ajuda::backdrop { background: color-mix(in srgb, var(--tinta) 45%, transparent); }
+.nb-ajuda-dentro { min-height: 100%; padding: 0 calc(var(--e5) + env(safe-area-inset-right, 0px)) calc(var(--e5) + env(safe-area-inset-bottom, 0px)) var(--e5); font-size: 15px; line-height: 1.5; }
+.nb-ajuda-topo { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--e3); padding: var(--e3) 0; background: var(--fundo-2); }
+.nb-ajuda h2 { margin: 0; font-size: 20px; line-height: 1.25; }
+.nb-ajuda h3 { margin: var(--e5) 0 var(--e2); font-size: 17px; }
+.nb-ajuda h4 { margin: var(--e3) 0 var(--e1); font-size: 15px; font-weight: 600; }
+.nb-ajuda p { margin: 0; }
+.nb-ajuda :is(ol, ul) { margin: 0; padding-left: 22px; color: var(--texto-2); }
+.nb-ajuda li + li { margin-top: var(--e1); }
+.nb-guia { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--e5); color: var(--acento); font-weight: 600; text-decoration: underline; }
+
+:is(.nb-topo, .nb-menus, .nb-ajuda) :is(a, button, summary):focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.nb-menus-dentro > a:focus-visible, .nb-mais > summary:focus-visible { outline-offset: -2px; }
+
+/* ----------------------------------------------- Larguras intermédias */
+@media screen and (max-width: 1000px) {
+  .nb-pessoa-nome { display: none; }
+  .nb-casa { max-width: 130px; }
+}
+
+/* ---------------------------------------------------------------- Telemóvel */
+@media screen and (max-width: 759.98px) {
+  .app:has(> .nb-menus) { --nb-fixo: 0px; }
+  html:has(.nb-menus) { scroll-padding-top: 0; scroll-padding-bottom: calc(136px + env(safe-area-inset-bottom, 0px)); }
+  /* O fim da página fica acima da barra e do botão flutuante: 56 da barra, 56 do botão e as folgas. */
+  .app:has(> .nb-menus) > main { padding-bottom: calc(144px + env(safe-area-inset-bottom, 0px)); }
+
+  .nb-linha { padding: 0 var(--e3); gap: 0; }
+  .nb-marca { margin-right: auto; }
+  .nb-casa, .nb-topo .nb-procura { display: none; }
+  .nb-procura.nb-so-movel { display: block; margin: 0 0 var(--e4); }
+  .nb-procura input { font-size: 16px; }
+  .nb-lupa { display: inline-flex; }
+  .nb-ajuda-botao { padding: 0; }
+  .nb-ajuda-palavra, .nb-criar-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .nb-criar { position: fixed; z-index: 35; right: calc(var(--e4) + env(safe-area-inset-right, 0px)); bottom: calc(72px + env(safe-area-inset-bottom, 0px)); width: 56px; height: 56px; padding: 0; border-radius: 50%; font-size: 28px; font-weight: 500; line-height: 1; box-shadow: 0 4px 16px color-mix(in srgb, var(--tinta) 35%, transparent); }
+  .nb-criar.nb-criar-aqui { display: none; }
+
+  .nb-menus { position: fixed; top: auto; bottom: 0; left: 0; right: 0; border-bottom: none; border-top: var(--tracado) solid var(--regua); background: var(--fundo-2); padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+  /* Por baixo da barra não se vê a página a passar, quando o navegador recolhe a sua própria barra. */
+  .nb-menus::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 120px; background: inherit; }
+  .nb-menus-dentro { height: 56px; padding: 0; gap: 0; }
+  .nb-menus-dentro > a, .nb-mais { flex: 1 1 0; min-width: 0; }
+  .nb-menus-dentro > a, .nb-mais > summary { position: relative; flex-direction: column; gap: 2px; font-size: 12px; line-height: 16px; }
+  .nb-menus-dentro > a > svg, .nb-mais > summary > svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .nb-menus-dentro > a[aria-current="page"], .nb-mais > summary.nb-ativo { border-bottom-color: transparent; border-top-color: var(--acento); }
+  .nb-menus-dentro > a.nb-resto { display: none; }
+  .nb-mais { display: block; position: relative; }
+  .nb-mais > summary { width: 100%; height: 100%; }
+  .nb-mais > .nb-lista { top: auto; bottom: calc(100% + 6px); right: var(--e2); }
+  .nb-menus-dentro .nb-numero { position: absolute; top: 2px; left: calc(50% + 12px); min-width: 16px; padding: 0 4px; font-size: 11px; line-height: 16px; }
+}
+
+/* ------------------------------------------------------ Espera entre ecrãs */
+.nb-espera { display: grid; gap: var(--e4); padding-top: var(--e2); }
+.nb-espera > span { display: block; border-radius: var(--raio-cartao); background: var(--fundo-3); animation: nb-espera 1.2s ease-in-out infinite alternate; }
+.nb-espera-titulo { width: min(220px, 60%); height: 36px; }
+.nb-espera-linha { width: min(360px, 85%); height: 16px; }
+.nb-espera-bloco { height: 120px; }
+@keyframes nb-espera { from { opacity: .9; } to { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .nb-espera > span { animation: none; } }
+/* O toque responde logo, sem esperar pelo servidor. */
+a, button, summary { touch-action: manipulation; }
+.nb-menus-dentro > a:active, .nb-mais > summary:active, .nb-topo :is(a, button, summary):active { opacity: .6; }
+
+/* O Safari do iPhone aumenta a página ao tocar num campo com letra menor do que 16 px e não volta atrás: a página
+   fica mais larga do que o ecrã. Vale para todos os campos, também antes de entrar; por isso o !important. */
+@media screen and (max-width: 759.98px), screen and (pointer: coarse) {
+  input, select, textarea { font-size: 16px !important; }
+}
+
+/* --------------------------------------------------------------- Impressão */
+@media print {
+  .nb-topo, .nb-menus, .nb-ajuda, .nb-procura { display: none !important; }
+}

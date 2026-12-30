@@ -222,10 +222,10 @@ export default function Dashboard() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Card>
-          <CardHeader><CardTitle>Disponibilidade</CardTitle></CardHeader>
+          <CardHeader><CardTitle>Reservas</CardTitle></CardHeader>
           <CardContent className="space-y-4">
             <p className="text-sm text-muted-foreground">Ver mesas e turnos do dia e gerir reservas.</p>
-            <Link to="/disponibilidade" className={buttonVariants()}>Abrir disponibilidade</Link>
+            <Link to="/disponibilidade" className={buttonVariants()}>Abrir reservas</Link>
           </CardContent>
         </Card>
         <Card>

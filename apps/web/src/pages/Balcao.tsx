@@ -10,6 +10,7 @@ import { OrderQueue, useReceivedCount } from "@/components/balcao/OrderQueue";
 import { useActiveRestaurant } from "@/hooks/use-active-restaurant";
 import { useTables } from "@/hooks/use-tables";
 import { useTurns } from "@/hooks/use-turns";
+import { usePedido } from "@/hooks/use-pedido";
 import { useAvailability } from "@/hooks/use-availability";
 import { useConfirmReservation, useUpdateReservationStatus } from "@/hooks/use-reservations";
 import { todayServiceDate } from "@/lib/service-date";
@@ -72,6 +73,12 @@ export default function Balcao() {
     if (todaysTurns.length === 0) setTurnId("");
     else if (!todaysTurns.some((t) => t.id === turnId)) setTurnId(todaysTurns[0].id);
   }, [todaysTurns, turnId]);
+
+  // "Nova reserva" da barra, para quem trabalha ao balcão.
+  usePedido("nova", !!turnsQuery.data && !!tablesQuery.data, () => {
+    if (turns.some((t) => t.active)) setFormOpen(true);
+    else toast.error("Ainda não há turnos. Pede ao gestor para os criar.");
+  });
 
   const availability = useAvailability(restaurantId, date, turnId, { refetchInterval: REFRESH_MS });
   const reservations = React.useMemo(

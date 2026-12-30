@@ -1,4 +1,7 @@
+@import "./nostos-tokens.css";
 @import "./nostos-ponte.css";
+@import "./nostos-barra.css";
+@import "./barra-rest.css";
 
 @tailwind base;
 @tailwind components;

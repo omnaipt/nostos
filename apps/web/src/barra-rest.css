@@ -1,0 +1,50 @@
+/* O que é próprio do Rest à volta da barra comum (nostos-barra.css, que não se edita aqui). Sprint 09. */
+
+/* Fora da aplicação (site, reservas e menu dos clientes) valem os cantos que cada página já tem, e não os dos tokens. */
+:root:not(:has([data-ponte])) { --raio-botao: initial; --raio-campo: initial; --raio-cartao: initial; --raio-aviso: initial; --raio: initial; }
+
+/* A letra de base da barra, igual à dos outros produtos. */
+.app > :is(.nb-topo, .nb-menus) { font-size: 16px; line-height: 1.4; }
+
+/* A casa assina primeiro, com a Nostos por baixo: o produto é do restaurante. */
+.barra-casa { display: inline-flex; align-items: center; gap: 10px; min-width: 0; color: var(--texto); text-decoration: none; }
+.barra-casa-nome { display: grid; min-width: 0; line-height: 1.15; }
+.barra-casa-nome > b { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 700; }
+.barra-casa-nome .marca { font-size: 18px; color: var(--texto-2); }
+
+/* Separadores de um menu, com o desenho dos outros produtos. Quebram a linha em vez de deslizarem. */
+.separadores { display: flex; flex-wrap: wrap; gap: 0 2px; margin: 0 0 var(--e5); border-bottom: var(--tracado) solid var(--regua); }
+.separadores a { min-height: 44px; display: inline-flex; align-items: center; margin-bottom: -1px; padding: 0 14px; font-size: 16px; font-weight: 500; color: var(--texto-2); border-bottom: 2px solid transparent; }
+.separadores a:hover { color: var(--texto); }
+.separadores a[aria-current="page"] { color: var(--texto); border-bottom-color: var(--acento); }
+.separadores a:focus-visible { outline: 2px solid var(--acento); outline-offset: -2px; }
+
+/* Os ecrãs de um menu têm a mesma largura, para a linha de separadores não saltar; o conteúdo estreito fica à esquerda. */
+.coluna-3xl > :not(.separadores, .fixed) { max-width: 48rem; }
+.coluna-4xl > :not(.separadores, .fixed) { max-width: 56rem; }
+
+/* Listas da pesquisa e textos do guia. */
+.barra-resultados { list-style: none; margin: 0; padding: 0; background: var(--fundo-2); border-radius: var(--raio-cartao); overflow: hidden; }
+.barra-resultados li + li { border-top: var(--tracado) solid var(--regua); }
+.barra-resultados a { display: block; min-height: 44px; padding: var(--e3) var(--e4); overflow-wrap: anywhere; }
+.barra-resultados a:hover { background: var(--fundo-3); }
+.barra-resultados span { display: block; font-size: 15px; color: var(--texto-2); }
+.guia-indice { display: flex; flex-wrap: wrap; gap: 0 var(--e4); margin-bottom: var(--e5); }
+.guia-indice a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+.guia-ecra { margin-bottom: var(--e4); padding: var(--e4); background: var(--fundo-2); border-radius: var(--raio-cartao); overflow-wrap: anywhere; scroll-margin-top: 56px; }
+.guia-ecra h2 { margin: 0; font-size: 20px; font-weight: 700; }
+.guia-ecra h3 { margin: var(--e4) 0 var(--e1); font-size: 17px; font-weight: 700; }
+.guia-ecra h4 { margin: var(--e3) 0 var(--e1); font-size: 16px; font-weight: 600; }
+.guia-ecra :is(ol, ul) { margin: 0; padding-left: 22px; color: var(--texto-2); }
+:is(.guia-ecra, .nb-ajuda) ol { list-style: decimal; }
+:is(.guia-ecra, .nb-ajuda) ul { list-style: disc; }
+
+@media screen and (max-width: 759.98px) {
+  .barra-casa-nome > b { max-width: min(170px, 42vw); }
+  /* Uma barra de ação presa ao fundo do ecrã fica por cima dos menus. */
+  .app .acima-dos-menus { bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }
+}
+@media print { .separadores { display: none; } }
+
+/* O Tailwind tira o peso aos títulos: no painel de ajuda têm o dos outros produtos. */
+.nb-ajuda :is(h2, h3) { font-weight: 700; }

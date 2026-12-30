@@ -1,5 +1,6 @@
 import * as React from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import { Separadores } from "@/components/barra/Separadores";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -66,7 +67,8 @@ export default function Pantry() {
   const canRegisterConsumo = role === "owner" || role === "gestor" || role === "cozinha";
   const internalUseQuery = useInternalUseThisMonth(restaurantId);
 
-  const [search, setSearch] = React.useState("");
+  const [params] = useSearchParams();
+  const [search, setSearch] = React.useState(params.get("q") ?? "");
   const [selected, setSelected] = React.useState<Ingredient | null>(null);
   const [consumoOpen, setConsumoOpen] = React.useState(false);
 
@@ -120,6 +122,7 @@ export default function Pantry() {
           </Button>
         )}
       </header>
+      <Separadores nome="Despensa" />
 
       {ingredientsQuery.isError && (
         <Card>

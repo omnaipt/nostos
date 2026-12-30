@@ -1,7 +1,7 @@
 import * as React from "react";
-import { Link } from "react-router-dom";
+import { Separadores } from "@/components/barra/Separadores";
 import { Loader2, ClipboardCheck } from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -75,13 +75,11 @@ export default function Inventario() {
       .sort((a, b) => Math.abs(b.deviation_cents) - Math.abs(a.deviation_cents))
       .slice(0, 5);
     return (
-      <div className="container max-w-3xl py-8">
+      <div className="container max-w-5xl py-8 coluna-3xl">
         <header className="mb-6 flex items-center justify-between">
           <h1 className="font-display text-2xl font-semibold text-atlantico-900">Inventário aplicado</h1>
-          <Link to="/inicio" className={buttonVariants({ variant: "outline", size: "sm" })}>
-            Voltar
-          </Link>
         </header>
+      <Separadores nome="Despensa" />
         <Card>
           <CardContent className="space-y-4 py-6">
             <div className="flex items-center gap-2">
@@ -128,7 +126,7 @@ export default function Inventario() {
   }
 
   return (
-    <div className="container max-w-3xl py-8">
+    <div className="container max-w-5xl py-8 coluna-3xl">
       <header className="mb-6 flex items-center justify-between">
         <div>
           <h1 className="font-display text-2xl font-semibold text-atlantico-900">Inventário</h1>
@@ -136,10 +134,8 @@ export default function Inventario() {
             Contagem física do stock. Só as linhas preenchidas geram acerto.
           </p>
         </div>
-        <Link to="/inicio" className={buttonVariants({ variant: "outline", size: "sm" })}>
-          Voltar
-        </Link>
       </header>
+      <Separadores nome="Despensa" />
 
       {loading && (
         <div className="space-y-2">

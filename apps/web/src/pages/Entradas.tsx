@@ -1,8 +1,8 @@
 import * as React from "react";
-import { Link } from "react-router-dom";
+import { Separadores } from "@/components/barra/Separadores";
 import { toast } from "sonner";
 import { Camera, Loader2, Plus, Trash2 } from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Field } from "@/components/ui/field";
@@ -481,7 +481,7 @@ export default function Entradas() {
   const loading = loadingRest || ingredientsQuery.isLoading;
 
   return (
-    <div className="container max-w-3xl py-8">
+    <div className="container max-w-5xl py-8 coluna-3xl">
       <header className="mb-6 flex items-center justify-between">
         <div>
           <h1 className="font-display text-2xl font-semibold text-atlantico-900">Entradas de compra</h1>
@@ -490,10 +490,8 @@ export default function Entradas() {
             atualizam-se automaticamente.
           </p>
         </div>
-        <Link to="/inicio" className={buttonVariants({ variant: "outline", size: "sm" })}>
-          Voltar
-        </Link>
       </header>
+      <Separadores nome="Despensa" />
 
       {loading && (
         <div className="space-y-2">

@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { LinhaSeparadores } from "@/components/barra/Separadores";
 import { toast } from "sonner";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -61,40 +62,6 @@ function isSectionId(v: string | null): v is SectionId {
   );
 }
 
-function SectionNav({
-  sections,
-  active,
-  onChange,
-}: {
-  sections: SectionId[];
-  active: SectionId;
-  onChange: (s: SectionId) => void;
-}) {
-  return (
-    <nav
-      aria-label="Secções das definições"
-      className="flex flex-wrap gap-1 rounded-lg border border-input bg-card p-1"
-    >
-      {sections.map((s) => (
-        <button
-          key={s}
-          type="button"
-          aria-current={s === active ? "page" : undefined}
-          onClick={() => onChange(s)}
-          className={
-            "rounded-md px-3 py-1.5 text-sm transition-colors " +
-            (s === active
-              ? "bg-[hsl(var(--primary))] font-medium text-[hsl(var(--primary-foreground))]"
-              : "text-muted-foreground hover:bg-[hsl(var(--muted))] hover:text-foreground")
-          }
-        >
-          {SECTION_LABEL[s]}
-        </button>
-      ))}
-    </nav>
-  );
-}
-
 export default function Settings() {
   const { data: restaurant, isLoading: loadingRest, isError: restError } = useActiveRestaurant();
   const restaurantId = restaurant?.id;
@@ -108,16 +75,10 @@ export default function Settings() {
   const sections: SectionId[] = isOwner
     ? ["casa", "servico", "despensa", "equipa", "haccp"]
     : ["servico", "despensa", "haccp"];
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
   const fromUrl = searchParams.get("sec");
   const section: SectionId =
     isSectionId(fromUrl) && sections.includes(fromUrl) ? fromUrl : sections[0];
-  const setSection = (s: SectionId) => {
-    const next = new URLSearchParams(searchParams);
-    next.set("sec", s);
-    setSearchParams(next, { replace: true });
-  };
-
   const tablesQuery = useTables(restaurantId);
   const turnsQuery = useTurns(restaurantId);
 
@@ -233,6 +194,11 @@ export default function Settings() {
           .
         </p>
       </header>
+      <LinhaSeparadores
+        nome="Secções das definições"
+        itens={sections.map((s) => ({ href: `/definicoes?sec=${s}`, rotulo: SECTION_LABEL[s] }))}
+        ativo={`/definicoes?sec=${section}`}
+      />
 
       {error && (
         <Card>
@@ -260,8 +226,6 @@ export default function Settings() {
 
       {!error && !loading && (
         <div className="space-y-6">
-          <SectionNav sections={sections} active={section} onChange={setSection} />
-
           {/* A casa: identidade (logo, tom, tema). owner-only (spec Roles §1). */}
           {section === "casa" && isOwner && restaurant && (
             <Card>

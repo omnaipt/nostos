@@ -5,7 +5,7 @@
   "outputDirectory": "apps/web/dist",
   "redirects": [
     {
-      "source": "/:caminho(login|onboarding|inicio|disponibilidade|balcao|clientes|ementa|definicoes|margens|estatisticas|despensa|entradas|inventario|fecho-dia|haccp|fichas|reservas|recuperar-password|repor-password|r|m|index)/:resto*",
+      "source": "/:caminho(login|onboarding|inicio|disponibilidade|balcao|clientes|ementa|definicoes|margens|estatisticas|despensa|entradas|inventario|fecho-dia|haccp|fichas|pesquisa|ajuda|conta|reservas|recuperar-password|repor-password|r|m|index)/:resto*",
       "has": [
         {
           "type": "host",

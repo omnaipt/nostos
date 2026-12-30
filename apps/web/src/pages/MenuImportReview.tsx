@@ -235,7 +235,7 @@ export default function MenuImportReview() {
       </div>
 
       {/* Rodapé fixo: problemas + acções. Publicar é o único que escreve. */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 backdrop-blur">
+      <div className="acima-dos-menus fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 backdrop-blur">
         <div className="container max-w-2xl space-y-2 py-3">
           {problems.length > 0 && (
             <ul className="max-h-24 space-y-0.5 overflow-y-auto text-xs text-destructive">

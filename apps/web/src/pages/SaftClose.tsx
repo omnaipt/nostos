@@ -1,8 +1,9 @@
 import * as React from "react";
+import { Separadores } from "@/components/barra/Separadores";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import { Upload } from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Select } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -112,10 +113,8 @@ export default function SaftClose() {
             fichas técnicas
           </p>
         </div>
-        <Link to="/" className={buttonVariants({ variant: "outline", size: "sm" })}>
-          Voltar
-        </Link>
       </header>
+      <Separadores nome="Resultados" />
 
       {/* Upload */}
       <Card className="mb-6">

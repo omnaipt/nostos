@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canAccess, canManagePantry, homeForRole, navForRole, type MemberRole } from "./roles";
+import { canAccess, canManagePantry, homeForRole, MEMBER_ROLES, menuAtivo, menusDe, novaReservaDe, pesquisaDe, separadorAtivo, separadoresDe, veDefinicoes, type MemberRole } from "./roles";
 
 describe("canManagePantry (item 4)", () => {
   it("owner, gestor e cozinha gerem a despensa", () => {
@@ -88,24 +88,58 @@ describe("homeForRole", () => {
   });
 });
 
-describe("navForRole", () => {
-  it("balcão tem Balcão, HACCP e Clientes, pela ordem do ALL_NAV", () => {
-    expect(navForRole("balcao").map((n) => n.to)).toEqual(["/balcao", "/haccp", "/clientes"]);
+describe("menus (sprint 09)", () => {
+  const rotulos = (r: MemberRole) => menusDe(r).map((m) => m.rotulo);
+  it("cada perfil tem os menus do mapa aprovado, por ordem", () => {
+    const oito = ["Hoje", "Reservas", "Balcão", "Clientes", "Ementa", "Despensa", "HACCP", "Resultados"];
+    expect(rotulos("owner")).toEqual(oito);
+    expect(rotulos("gestor")).toEqual(oito);
+    expect(rotulos("balcao")).toEqual(["Balcão", "Clientes", "HACCP"]);
+    expect(rotulos("cozinha")).toEqual(["Ementa", "Despensa", "HACCP"]);
+    expect(rotulos("consultor")).toEqual(["HACCP"]);
   });
-  it("cozinha não vê Definições nem Reservas", () => {
-    const tos = navForRole("cozinha").map((n) => n.to);
-    expect(tos).toContain("/ementa");
-    expect(tos).not.toContain("/definicoes");
-    expect(tos).not.toContain("/disponibilidade");
+  it("nenhum perfil chega a mais nem a menos ecrãs do que antes da barra", () => {
+    const antes: Record<MemberRole, string[]> = {
+      owner: ["/inicio", "/disponibilidade", "/balcao", "/ementa", "/margens", "/estatisticas", "/despensa", "/entradas", "/inventario", "/haccp", "/fecho-dia", "/clientes", "/definicoes"],
+      gestor: ["/inicio", "/disponibilidade", "/balcao", "/ementa", "/margens", "/estatisticas", "/despensa", "/entradas", "/inventario", "/haccp", "/fecho-dia", "/clientes", "/definicoes"],
+      balcao: ["/balcao", "/clientes", "/haccp"],
+      cozinha: ["/ementa", "/despensa", "/entradas", "/inventario", "/haccp"],
+      consultor: ["/haccp"],
+    };
+    for (const r of MEMBER_ROLES) {
+      const naBarra = new Set([...menusDe(r).flatMap((m) => [m.rota, ...m.separadores.map((x) => x.rota)]).map((x) => (x.startsWith("/haccp") ? "/haccp" : x)), ...(veDefinicoes(r) ? ["/definicoes"] : [])]);
+      expect([...naBarra].sort()).toEqual([...antes[r]].sort());
+      for (const p of antes.owner) expect(canAccess(r, p)).toBe(antes[r].includes(p));
+    }
   });
-  it("owner vê o Início e o Balcão", () => {
-    const tos = navForRole("owner").map((n) => n.to);
-    expect(tos).toContain("/inicio");
-    expect(tos).toContain("/balcao");
-    expect(tos).toContain("/definicoes");
-    expect(tos).toContain("/haccp");
+  it("todos têm a sua conta e a ajuda", () => {
+    for (const r of MEMBER_ROLES) for (const p of ["/conta", "/ajuda"]) expect(canAccess(r, p)).toBe(true);
   });
-  it("consultor só vê o HACCP na navegação", () => {
-    expect(navForRole("consultor").map((n) => n.to)).toEqual(["/haccp"]);
+  it("um ecrã acende o seu menu, mesmo sendo separador ou página interior", () => {
+    expect(menuAtivo("/entradas")).toBe("/despensa");
+    expect(menuAtivo("/fecho-dia")).toBe("/margens");
+    expect(menuAtivo("/ementa/rever/x")).toBe("/ementa");
+    expect(menuAtivo("/haccp/nc/x")).toBe("/haccp");
+    for (const p of ["/definicoes", "/conta", "/pesquisa", "/ajuda", "/haccpxpto"]) expect(menuAtivo(p)).toBeNull();
+  });
+  it("os separadores são os do menu e só os que o perfil vê", () => {
+    const r = (role: MemberRole, p: string) => separadoresDe(role, p).map((x) => x.rotulo);
+    expect(r("cozinha", "/inventario")).toEqual(["Despensa", "Entradas", "Inventário"]);
+    expect(r("owner", "/margens")).toEqual(["Margens", "Estatísticas", "Fecho do dia"]);
+    expect(r("consultor", "/haccp")).toEqual(["Hoje", "Não conformidades", "Pontos", "Fornecedores"]);
+    expect(r("owner", "/clientes")).toEqual([]);
+    expect(separadorAtivo(separadoresDe("owner", "/haccp/nc/x"), "/haccp/nc/x")).toBe("/haccp/nc");
+    expect(separadorAtivo(separadoresDe("owner", "/haccp"), "/haccp")).toBe("/haccp");
+  });
+  it("cria e pesquisa só onde pode entrar", () => {
+    expect(novaReservaDe("owner")).toBe("/disponibilidade?nova=1");
+    expect(novaReservaDe("balcao")).toBe("/balcao?nova=1");
+    expect(novaReservaDe("cozinha")).toBeNull();
+    expect(novaReservaDe("consultor")).toBeNull();
+    expect(pesquisaDe("owner")).toEqual(["clientes", "reservas", "pratos", "ingredientes"]);
+    expect(pesquisaDe("balcao")).toEqual(["clientes"]);
+    expect(pesquisaDe("cozinha")).toEqual(["pratos", "ingredientes"]);
+    expect(canAccess("consultor", "/pesquisa")).toBe(false);
+    expect(canAccess("cozinha", "/pesquisa")).toBe(true);
   });
 });

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import { ChevronLeft, ChevronRight, Plus, CalendarDays, RefreshCw, Users } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -15,6 +15,7 @@ import { todayServiceDate, shiftIsoDate } from "@/lib/service-date";
 import { useActiveRestaurant } from "@/hooks/use-active-restaurant";
 import { useTables } from "@/hooks/use-tables";
 import { useTurns } from "@/hooks/use-turns";
+import { usePedido } from "@/hooks/use-pedido";
 import { useAvailability } from "@/hooks/use-availability";
 import { useAssignTable, useConfirmReservation, useUpdateReservationStatus } from "@/hooks/use-reservations";
 import {
@@ -36,8 +37,13 @@ function formatDateLabel(iso: string): string {
 }
 
 export default function Availability() {
-  const [date, setDate] = React.useState(todayServiceDate());
-  const [turnId, setTurnId] = React.useState<string>("");
+  // A pesquisa da barra traz o dia e o turno no endereço.
+  const [params] = useSearchParams();
+  const [date, setDate] = React.useState(() => {
+    const pedida = params.get("data") ?? "";
+    return /^\d{4}-\d{2}-\d{2}$/.test(pedida) && !Number.isNaN(Date.parse(pedida)) ? pedida : todayServiceDate();
+  });
+  const [turnId, setTurnId] = React.useState<string>(params.get("turno") ?? "");
 
   const [formOpen, setFormOpen] = React.useState(false);
   const [editInitial, setEditInitial] = React.useState<ReservationFormInitial | undefined>();
@@ -74,12 +80,13 @@ export default function Availability() {
 
   // Garante um turno válido selecionado para o dia.
   React.useEffect(() => {
+    if (!turnsQuery.data) return; // ainda sem turnos: não se perde o pedido no endereço
     if (applicableTurns.length === 0) {
       setTurnId("");
     } else if (!applicableTurns.some((t) => t.id === turnId)) {
       setTurnId(applicableTurns[0].id);
     }
-  }, [applicableTurns, turnId]);
+  }, [applicableTurns, turnId, turnsQuery.data]);
 
   // Reservas do (date, turno) — já vêm sem canceladas do servidor.
   const turnReservations = React.useMemo(
@@ -126,6 +133,12 @@ export default function Availability() {
     setEditInitial(undefined);
     setFormOpen(true);
   }
+
+  // "Nova reserva" da barra. O formulário tem a sua data: serve mesmo num dia sem serviço.
+  usePedido("nova", !!turnsQuery.data && !!tablesQuery.data, () => {
+    if (activeTurns.length > 0) openCreate();
+    else toast.error("Ainda não há turnos. Cria-os em Definições, Serviço.");
+  });
 
   function openEdit(r: Reservation) {
     setEditInitial({
@@ -177,13 +190,10 @@ export default function Availability() {
     <div className="container py-6">
       <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-atlantico-900">Disponibilidade</h1>
+          <h1 className="font-display text-2xl font-semibold text-atlantico-900">Reservas</h1>
           <p className="text-sm capitalize text-muted-foreground">{formatDateLabel(date)}</p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
-          <Link to="/clientes" className={buttonVariants({ variant: "outline", size: "sm" })}>
-            Clientes
-          </Link>
           {/* ?sec=servico: desde a sub-navegação das Definições (30-07) a página
               abre em "A casa"; sem isto o atalho deixava o utilizador a
               procurar as mesas noutra secção. */}
@@ -194,7 +204,7 @@ export default function Availability() {
             Mesas e turnos
           </Link>
           <Button size="sm" onClick={openCreate} disabled={!turnId}>
-            <Plus className="h-4 w-4" /> Criar reserva
+            <Plus className="h-4 w-4" /> Nova reserva
           </Button>
         </div>
       </header>

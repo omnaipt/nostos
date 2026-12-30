@@ -1,4 +1,5 @@
 import * as React from "react";
+import { Separadores } from "@/components/barra/Separadores";
 import { Link } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -164,7 +165,7 @@ export default function Stats() {
   }, [rows, marginByItem]);
 
   return (
-    <div className="container max-w-4xl py-8">
+    <div className="container max-w-5xl py-8 coluna-4xl">
       <header className="mb-5">
         <h1 className="font-display text-2xl font-semibold text-atlantico-900">
           Estatísticas de vendas
@@ -173,6 +174,7 @@ export default function Stats() {
           Vendas por período, refeição e dia da semana, cruzadas com a margem de cada prato.
         </p>
       </header>
+      <Separadores nome="Resultados" />
 
       {/* Perguntas antes dos filtros. Um ecrã de filtros vazio não ajuda quem
           não sabe que pergunta fazer (spec §5.1). */}

@@ -289,7 +289,7 @@ function ItemRow({
   const price = priceLabel(item);
 
   return (
-    <div className="flex items-start justify-between gap-3 py-2">
+    <div className="flex flex-col gap-2 py-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
       <div className={item.available ? "" : "opacity-60"}>
         <p className="text-sm font-medium">
           {item.name}
@@ -327,7 +327,7 @@ function ItemRow({
           </div>
         )}
       </div>
-      <div className="flex shrink-0 items-center gap-1">
+      <div className="flex flex-wrap items-center gap-1 sm:shrink-0 sm:flex-nowrap">
         {price != null && (
           <span className="mr-1 tabular-nums text-sm text-muted-foreground">{price}</span>
         )}

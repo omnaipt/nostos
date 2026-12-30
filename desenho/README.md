@@ -9,11 +9,12 @@ os quatro repositórios no mesmo dia. Nenhum produto edita a sua cópia.
 |---|---|---|
 | `nostos-tokens.css` | Base de 13-11-2026: palavra, acentos por produto, estados, escala, superfícies `site` e `produto` | `pulse/app`, `nostos-urbs/app`, `previnsa-brigadas/src/app` |
 | `nostos-ponte.css` | "A ponte" (27-12-2026): letras, raios, cores *havia* e *agora*, peça da ponte. Só atua com `[data-ponte]` | as três acima e `nostos/apps/web/src` |
+| `nostos-barra.css` | A barra comum (29-12-2026): duas linhas, menus em baixo no telemóvel, menu da pessoa, painel de ajuda | `pulse/app`, `nostos-urbs/app`, `nostos/apps/web/src` (sprint 09). No Corps ainda falta |
 
 Verificar uma cópia contra esta fonte (em qualquer repositório, com Node 20 ou mais):
 
 ```
-node verificar.mjs app/nostos-ponte.css app/nostos-tokens.css
+node verificar.mjs app/nostos-ponte.css app/nostos-tokens.css app/nostos-barra.css
 ```
 
 O script descarrega os ficheiros daqui (ramo `main` do repositório `omnaipt/nostos`) e diz se cada cópia é igual.

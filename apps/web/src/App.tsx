@@ -45,6 +45,9 @@ import PublicMenu from "@/pages/PublicMenu";
 import PublicTakeaway from "@/pages/PublicTakeaway";
 import RecoverPassword from "@/pages/RecoverPassword";
 import ResetPassword from "@/pages/ResetPassword";
+import Pesquisa from "@/pages/Pesquisa";
+import Ajuda from "@/pages/Ajuda";
+import Conta from "@/pages/Conta";
 import NotFound from "@/pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -148,6 +151,10 @@ export default function App() {
             <Route path="/ementa" element={<Backoffice><MenuPage /></Backoffice>} />
             <Route path="/ementa/rever/:importId" element={<Backoffice><MenuImportReview /></Backoffice>} />
             <Route path="/definicoes" element={<Backoffice><Settings /></Backoffice>} />
+            {/* A barra (sprint 09) */}
+            <Route path="/pesquisa" element={<Backoffice><Pesquisa /></Backoffice>} />
+            <Route path="/ajuda" element={<Backoffice><Ajuda /></Backoffice>} />
+            <Route path="/conta" element={<Backoffice><Conta /></Backoffice>} />
             <Route path="/margens" element={<Backoffice><Margins /></Backoffice>} />
             <Route path="/estatisticas" element={<Backoffice><Stats /></Backoffice>} />
             <Route path="/despensa" element={<Backoffice><Pantry /></Backoffice>} />
