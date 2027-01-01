@@ -45,7 +45,7 @@ export function OnboardingForm({ onCreated }: { onCreated: () => void }) {
       if (/already registered|already been registered|user already/i.test(msg)) {
         setContactErrors((prev) => ({ ...prev, email: "Já existe uma conta com este email." }));
       } else {
-        setGlobalError(msg || "Não foi possível criar a conta. Tente novamente.");
+        setGlobalError(msg || "Não foi possível criar a conta. Tenta novamente.");
       }
     },
   });
@@ -121,7 +121,7 @@ export function OnboardingForm({ onCreated }: { onCreated: () => void }) {
         <CardContent className="space-y-3">
           {tables.length === 0 && (
             <p className="rounded-md border border-dashed border-input p-4 text-sm text-muted-foreground">
-              Adicione a primeira mesa (etiqueta + nº de lugares).
+              Adiciona a primeira mesa (etiqueta + nº de lugares).
             </p>
           )}
           <TableManager tables={tables} onChange={setTables} busy={submitting} />
@@ -136,7 +136,7 @@ export function OnboardingForm({ onCreated }: { onCreated: () => void }) {
         <CardContent className="space-y-3">
           {turns.length === 0 && (
             <p className="rounded-md border border-dashed border-input p-4 text-sm text-muted-foreground">
-              Defina o primeiro turno (nome + hora + dias). O serviço é opcional. O horário de funcionamento deriva dos turnos.
+              Define o primeiro turno (nome + hora + dias). O serviço é opcional. O horário de funcionamento deriva dos turnos.
             </p>
           )}
           <TurnManager turns={turns} onChange={setTurns} busy={submitting} />

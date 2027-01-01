@@ -346,7 +346,7 @@ describe("shouldOpenNewArticle / lineBlockReason (item 2)", () => {
   it("bloqueia o registo quando a unidade da fatura não converte e não há artigo", () => {
     expect(
       lineBlockReason({ invoiceUnit: "un", ingredientUnit: "l", hasArticle: false }),
-    ).toBe("Escolha ou crie o artigo, ou indique a quantidade em litros.");
+    ).toBe("Escolhe ou cria o artigo, ou indica a quantidade em litros.");
   });
 
   it("não bloqueia quando há artigo ou a unidade converte", () => {

@@ -30,7 +30,7 @@ export default function MenuPage() {
       {isError && (
         <Card>
           <CardContent className="py-12 text-center text-sm text-muted-foreground">
-            Não foi possível carregar a ementa. Tente novamente.
+            Não foi possível carregar a ementa. Tenta novamente.
           </CardContent>
         </Card>
       )}

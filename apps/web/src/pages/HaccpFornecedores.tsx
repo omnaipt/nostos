@@ -61,7 +61,7 @@ export default function HaccpFornecedores() {
       {!suppliersQuery.isLoading && suppliers.length === 0 && (
         <Card>
           <CardContent className="py-10 text-center text-sm text-muted-foreground">
-            Ainda sem fornecedores. Adicione o primeiro ou crie um na receção.
+            Ainda sem fornecedores. Adiciona o primeiro ou cria um na receção.
           </CardContent>
         </Card>
       )}
@@ -154,7 +154,7 @@ function SupplierDialog({
   function submit(e: React.FormEvent) {
     e.preventDefault();
     if (name.trim().length < 2) {
-      setError("Indique o nome (mínimo 2 caracteres).");
+      setError("Indica o nome (mínimo 2 caracteres).");
       return;
     }
     if (nif.trim() !== "" && !/^[0-9]{9}$/.test(nif.trim())) {

@@ -82,7 +82,7 @@ export function ImportMenuCard({ restaurantId }: { restaurantId: string }) {
         })),
       );
     } catch {
-      toast.error("Não foi possível ler os ficheiros. Tente novamente.");
+      toast.error("Não foi possível ler os ficheiros. Tenta novamente.");
       return;
     }
     parse.mutate(
@@ -93,8 +93,8 @@ export function ImportMenuCard({ restaurantId }: { restaurantId: string }) {
             // Estado honesto (aceitação 4): motivo claro + fallback manual.
             toast.error(
               result.reason
-                ? `Não foi possível ler: ${result.reason}. Tente fotos mais nítidas ou adicione os pratos manualmente em baixo.`
-                : "Não foi possível ler o menu. Tente fotos mais nítidas ou adicione os pratos manualmente em baixo.",
+                ? `Não foi possível ler: ${result.reason}. Experimenta fotos mais nítidas ou adiciona os pratos manualmente em baixo.`
+                : "Não foi possível ler o menu. Experimenta fotos mais nítidas ou adiciona os pratos manualmente em baixo.",
             );
             return;
           }

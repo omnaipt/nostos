@@ -51,7 +51,7 @@ export default function Inventario() {
       parsed.push({ ingredientId: id, counted: n });
     }
     if (parsed.length === 0) {
-      setFormError("Preencha pelo menos uma contagem.");
+      setFormError("Preenche pelo menos uma contagem.");
       return;
     }
     apply.mutate(

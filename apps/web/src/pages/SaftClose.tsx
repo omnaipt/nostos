@@ -392,7 +392,7 @@ function ConcileRow({
 
   function confirm() {
     if (!itemId) {
-      toast.error("Escolha o prato correspondente.");
+      toast.error("Escolhe o prato correspondente.");
       return;
     }
     concile.mutate(

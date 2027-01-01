@@ -131,7 +131,7 @@ export default function HaccpRecepcao() {
 
   async function onCreateSupplier() {
     if (newName.trim().length < 2) {
-      toast.error("Indique o nome do fornecedor.");
+      toast.error("Indica o nome do fornecedor.");
       return;
     }
     try {
@@ -150,11 +150,11 @@ export default function HaccpRecepcao() {
     e.preventDefault();
     if (!restaurantId || !serviceDateQuery.data) return;
     if (!supplierId) {
-      toast.error("Escolha um fornecedor.");
+      toast.error("Escolhe um fornecedor.");
       return;
     }
     if (tempApplicable && tempValue.trim() === "") {
-      toast.error("Indique a temperatura ou desligue “temperatura aplicável”.");
+      toast.error("Indica a temperatura ou desliga “temperatura aplicável”.");
       return;
     }
     setBusy(true);
@@ -211,7 +211,7 @@ export default function HaccpRecepcao() {
   function submitRejection(e: React.FormEvent) {
     e.preventDefault();
     if (!rejection || cause === "") {
-      toast.error("Escolha a causa da recusa.");
+      toast.error("Escolhe a causa da recusa.");
       return;
     }
     createRejection.mutate(

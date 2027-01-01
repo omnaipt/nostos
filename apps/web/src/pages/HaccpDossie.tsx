@@ -57,7 +57,7 @@ export default function HaccpDossie() {
   }, [preset, today, customFrom, customTo]);
 
   const error = React.useMemo(() => {
-    if (!range) return preset === "personalizado" ? "Escolha as duas datas." : null;
+    if (!range) return preset === "personalizado" ? "Escolhe as duas datas." : null;
     if (range.from > range.to) return "A data inicial tem de ser anterior à final.";
     if (daysBetween(range.from, range.to) > 92) return "O intervalo não pode exceder 92 dias.";
     return null;
@@ -82,7 +82,7 @@ export default function HaccpDossie() {
           Dossiê para inspeção
         </h1>
         <p className="text-sm text-muted-foreground">
-          Escolha o período e gere o dossiê. Guarda-se em PDF pelo diálogo de impressão.
+          Escolhe o período e gera o dossiê. Guarda-se em PDF pelo diálogo de impressão.
         </p>
       </header>
 

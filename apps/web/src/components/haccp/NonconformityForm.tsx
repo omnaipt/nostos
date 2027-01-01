@@ -25,14 +25,14 @@ const ncSchema = z.object({
   description: z
     .string()
     .trim()
-    .min(3, "Descreva o que aconteceu (mínimo 3 caracteres).")
+    .min(3, "Descreve o que aconteceu (mínimo 3 caracteres).")
     .max(2000),
   measuredValue: z.string().trim().max(200).nullable(),
   limitText: z.string().trim().max(200).nullable(),
-  productDisposition: z.string().trim().min(2, "Indique o destino do produto."),
-  immediateAction: z.string().trim().min(2, "Indique a ação imediata."),
-  rootCauseAction: z.string().trim().min(2, "Indique a ação sobre a causa."),
-  executedByName: z.string().trim().min(2, "Indique quem executou."),
+  productDisposition: z.string().trim().min(2, "Indica o destino do produto."),
+  immediateAction: z.string().trim().min(2, "Indica a ação imediata."),
+  rootCauseAction: z.string().trim().min(2, "Indica a ação sobre a causa."),
+  executedByName: z.string().trim().min(2, "Indica quem executou."),
 });
 
 const OUTRO = "__outro__";
@@ -153,7 +153,7 @@ export function NonconformityForm({
           aria-label="Outro destino do produto"
           value={dispositionOther}
           onChange={(e) => setDispositionOther(e.target.value)}
-          placeholder="Descreva o destino"
+          placeholder="Descreve o destino"
         />
       )}
 

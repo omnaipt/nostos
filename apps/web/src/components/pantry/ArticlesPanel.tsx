@@ -63,7 +63,7 @@ export function ArticlesPanel({
   function addArticle() {
     const qtyNum = Number(packQty.replace(",", "."));
     if (!Number.isFinite(qtyNum) || qtyNum <= 0) {
-      toast.error("Indique o conteúdo da embalagem (> 0).");
+      toast.error("Indica o conteúdo da embalagem (> 0).");
       return;
     }
     const preview = packEntryQty(1, qtyNum, packUnit, ingredient.unit, ingredient.unit_weight_g);
@@ -193,7 +193,7 @@ export function ArticlesPanel({
         <p className="text-sm font-medium">Artigos de compra</p>
         {articles.length === 0 && (
           <p className="text-xs text-muted-foreground">
-            Ainda sem artigos. Crie um formato (marca e conteúdo) para registar entradas por embalagens.
+            Ainda sem artigos. Cria um formato (marca e conteúdo) para registar entradas por embalagens.
           </p>
         )}
         {articles.map((a) => (

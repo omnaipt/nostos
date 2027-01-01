@@ -231,7 +231,7 @@ export default function HaccpRegistar() {
           <h1 className="font-display text-2xl font-semibold text-atlantico-900">
             {group?.turnLabel ?? "Registar"}
           </h1>
-          <p className="text-sm text-muted-foreground">Toque num ponto para registar a temperatura.</p>
+          <p className="text-sm text-muted-foreground">Toca num ponto para registar a temperatura.</p>
         </div>
       </header>
 
@@ -357,7 +357,7 @@ export default function HaccpRegistar() {
               Desvio em {nc.point.control_point_name}
             </h2>
             <p className="mb-4 text-sm text-muted-foreground">
-              A leitura ({formatTemp(nc.value)} °C) está fora dos limites. Registe a
+              A leitura ({formatTemp(nc.value)} °C) está fora dos limites. Regista a
               ação corretiva ou adie; o desvio fica visível como “desvio sem resposta”.
             </p>
             <NonconformityForm

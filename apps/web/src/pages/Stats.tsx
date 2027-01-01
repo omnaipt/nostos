@@ -289,7 +289,7 @@ export default function Stats() {
                 <p className="text-sm text-muted-foreground">
                   As vendas de sala entram pelo{" "}
                   <Link to="/fecho-dia" className="underline">
-                    ficheiro SAF-T do seu programa de facturação
+                    ficheiro SAF-T do teu programa de faturação
                   </Link>
                   . As de take-away entram automaticamente.
                 </p>
@@ -451,7 +451,7 @@ function CoverageNote({
       }
     >
       <p className={fraca ? "font-medium text-destructive" : "text-muted-foreground"}>
-        {cobertura.toFixed(0)}% das linhas de venda estão associadas a pratos da sua ementa (
+        {cobertura.toFixed(0)}% das linhas de venda estão associadas a pratos da tua ementa (
         {linesMapped} de {linesTotal}).
         {fraca && (
           <>

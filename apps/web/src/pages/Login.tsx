@@ -121,7 +121,7 @@ export default function Login() {
     const { data, error } = await supabase.auth.signUp({ email, password });
     if (error) {
       if (/already registered|already exists/i.test(error.message)) {
-        falhar("Já existe conta com este email. Entre com a sua palavra-passe.");
+        falhar("Já existe conta com este email. Entra com a tua palavra-passe.");
         setMode("entrar");
         return;
       }
@@ -129,7 +129,7 @@ export default function Login() {
       return;
     }
     if (!data.session) {
-      toast.success("Conta criada. Confirme o email e depois entre aqui.");
+      toast.success("Conta criada. Confirma o email e depois entra aqui.");
       setMode("entrar");
       return;
     }
@@ -143,7 +143,7 @@ export default function Login() {
     if (countErr || !count) {
       await supabase.auth.signOut();
       falhar(
-        "Conta criada, mas não há nenhum convite para este email. Peça a quem o convidou para usar exatamente este endereço, e depois entre por aqui.",
+        "Conta criada, mas não há nenhum convite para este email. Pede a quem te convidou para usar exatamente este endereço, e depois entra por aqui.",
       );
       return;
     }
@@ -161,7 +161,7 @@ export default function Login() {
     } catch (err) {
       // Rede em baixo, CORS, qualquer coisa inesperada: sem isto o formulário
       // ficava mudo e parecia que o botão não fazia nada.
-      falhar(err instanceof Error ? err.message : "Não foi possível concluir. Tente de novo.");
+      falhar(err instanceof Error ? err.message : "Não foi possível concluir. Tenta de novo.");
     } finally {
       setLoading(false);
     }
@@ -177,7 +177,7 @@ export default function Login() {
         <CardContent>
           {mode === "criar" && (
             <p className="mb-4 text-sm text-muted-foreground">
-              Foi convidado para uma equipa? Crie a conta com o mesmo email do
+              Foste convidado para uma equipa? Cria a conta com o mesmo email do
               convite e o acesso fica ativo de imediato.
             </p>
           )}
@@ -206,7 +206,7 @@ export default function Login() {
             {mode === "criar" && (
               <PasswordField
                 id="confirm"
-                label="Repita a palavra-passe"
+                label="Repete a palavra-passe"
                 value={confirm}
                 onChange={setConfirm}
                 autoComplete="new-password"

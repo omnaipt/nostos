@@ -69,7 +69,7 @@ export default function HaccpNcDetail() {
 
   function submitVerification() {
     if (!id || effective === "") {
-      toast.error("Indique se a ação foi eficaz.");
+      toast.error("Indica se a ação foi eficaz.");
       return;
     }
     verify.mutate(

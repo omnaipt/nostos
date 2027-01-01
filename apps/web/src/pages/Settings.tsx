@@ -257,7 +257,7 @@ export default function Settings() {
                 <CardContent className="space-y-3">
                   {tables.length === 0 && (
                     <p className="rounded-md border border-dashed border-input p-4 text-sm text-muted-foreground">
-                      Ainda não há mesas. Adicione a primeira.
+                      Ainda não há mesas. Adiciona a primeira.
                     </p>
                   )}
                   <TableManager tables={tables} onChange={onTablesChange} />
@@ -271,7 +271,7 @@ export default function Settings() {
                 <CardContent className="space-y-3">
                   {turns.length === 0 && (
                     <p className="rounded-md border border-dashed border-input p-4 text-sm text-muted-foreground">
-                      Ainda não há turnos. Adicione o primeiro.
+                      Ainda não há turnos. Adiciona o primeiro.
                     </p>
                   )}
                   <TurnManager turns={turns} onChange={onTurnsChange} />
@@ -315,7 +315,7 @@ export default function Settings() {
 }
 
 function errMsg(e: unknown): string {
-  return e instanceof Error ? e.message : "Não foi possível guardar. Tente novamente.";
+  return e instanceof Error ? e.message : "Não foi possível guardar. Tenta novamente.";
 }
 
 // Margem alvo (%): abaixo disto, o prato conta como alerta em /margens e no

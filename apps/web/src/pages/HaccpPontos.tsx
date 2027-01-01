@@ -240,11 +240,11 @@ function ControlPointDialog({
     e.preventDefault();
     setError(undefined);
     if (name.trim().length < 1) {
-      setError("Indique o nome do ponto.");
+      setError("Indica o nome do ponto.");
       return;
     }
     if (!kind) {
-      setError("Escolha o tipo.");
+      setError("Escolhe o tipo.");
       return;
     }
     const min = parse(minC);
@@ -254,7 +254,7 @@ function ControlPointDialog({
       return;
     }
     if (min == null && max == null) {
-      setError("Defina pelo menos um limite.");
+      setError("Define pelo menos um limite.");
       return;
     }
     if (min != null && max != null && min >= max) {
@@ -262,7 +262,7 @@ function ControlPointDialog({
       return;
     }
     if (!allTurns && turnIds.length === 0) {
-      setError("Escolha pelo menos um turno ou marque “todos os turnos”.");
+      setError("Escolhe pelo menos um turno ou marca “todos os turnos”.");
       return;
     }
     onSave({

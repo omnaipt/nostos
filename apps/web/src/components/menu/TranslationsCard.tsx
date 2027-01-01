@@ -37,7 +37,7 @@ const LANG_PT: Record<TransLang, string> = {
 };
 
 function errMsg(e: unknown): string {
-  return e instanceof Error ? e.message : "Não foi possível concluir. Tente novamente.";
+  return e instanceof Error ? e.message : "Não foi possível concluir. Tenta novamente.";
 }
 
 function entityKey(type: TranslationRow["entity_type"], id: string): string {
@@ -99,7 +99,7 @@ export function TranslationsCard({ restaurantId }: { restaurantId: string }) {
 
         {progressQuery.isError && (
           <p className="rounded-md border border-dashed border-input p-4 text-sm text-muted-foreground">
-            Não foi possível carregar o estado das traduções. Recarregue a página.
+            Não foi possível carregar o estado das traduções. Recarrega a página.
           </p>
         )}
 
@@ -157,7 +157,7 @@ export function TranslationsCard({ restaurantId }: { restaurantId: string }) {
             <Loader2 className="mt-0.5 h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />
             <span>
               A gerar traduções. O modelo lê a ementa toda e pode demorar dezenas de
-              segundos. Mantenha esta página aberta. Nada é publicado sem validação.
+              segundos. Mantém esta página aberta. Nada é publicado sem validação.
             </span>
           </div>
         ) : (
@@ -318,7 +318,7 @@ function ReviewDialog({
       open={open}
       onOpenChange={onOpenChange}
       title={`Rever a ementa em ${LANG_PT[lang].toLowerCase()} (${LANG_LABEL[lang]})`}
-      description="Original em português à esquerda, tradução à direita. Guarde cada alteração antes de validar."
+      description="Original em português à esquerda, tradução à direita. Guarda cada alteração antes de validar."
       className="sm:max-w-4xl"
     >
       {loading ? (
@@ -475,7 +475,7 @@ function ReviewDialog({
 
           {items.length === 0 && cats.length === 0 && (
             <p className="rounded-md border border-dashed border-input p-4 text-sm text-muted-foreground">
-              Ainda não há pratos ativos para traduzir. Registe a ementa primeiro.
+              Ainda não há pratos ativos para traduzir. Regista a ementa primeiro.
             </p>
           )}
 
@@ -491,7 +491,7 @@ function ReviewDialog({
               <span>
                 Validar tudo marca as traduções deste idioma como validadas e publica-as no
                 menu público, incluindo as que ainda não leu. O texto foi escrito por IA e
-                pode ter erros que o cliente lê à mesa. Reveja os rascunhos antes de
+                pode ter erros que o cliente lê à mesa. Revê os rascunhos antes de
                 continuar.
               </span>
             </p>
@@ -611,7 +611,7 @@ function TranslationEditor({
         )}
       </div>
       {dirty && (
-        <p className="text-xs text-muted-foreground">Guarde a alteração antes de validar.</p>
+        <p className="text-xs text-muted-foreground">Guarda a alteração antes de validar.</p>
       )}
     </div>
   );

@@ -171,7 +171,7 @@ export function ReservationForm({
 
     if (!parsed.success) return; // já tratado acima; type-guard para o output validado
     if (!restaurant) {
-      setGlobalError("Restaurante ainda a carregar. Tente novamente dentro de momentos.");
+      setGlobalError("Restaurante ainda a carregar. Tenta novamente dentro de momentos.");
       return;
     }
 
@@ -189,7 +189,7 @@ export function ReservationForm({
           if (/duplicate key|23505/i.test(msg)) {
             setErrors((prev) => ({ ...prev, tableId: "Esta mesa já está ocupada neste turno." }));
           } else {
-            setGlobalError(msg || "Não foi possível guardar a reserva. Tente novamente.");
+            setGlobalError(msg || "Não foi possível guardar a reserva. Tenta novamente.");
           }
         },
       },

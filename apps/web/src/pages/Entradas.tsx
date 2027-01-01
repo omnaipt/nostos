@@ -191,7 +191,7 @@ export default function Entradas() {
   // ── Parse da fatura: pré-preenche o formulário; nada é registado ──────────
   function applyParseResult(result: ParseInvoiceResult) {
     if (!result.parsed) {
-      toast.error(result.reason ?? "Não foi possível ler a fatura. Registe a entrada manualmente.");
+      toast.error(result.reason ?? "Não foi possível ler a fatura. Regista a entrada manualmente.");
       return;
     }
     const parsedLines = result.lines ?? [];
@@ -286,7 +286,7 @@ export default function Entradas() {
       };
     });
     if (drafts.length === 0) {
-      toast.error("A fatura não trouxe linhas aproveitáveis. Registe a entrada manualmente.");
+      toast.error("A fatura não trouxe linhas aproveitáveis. Regista a entrada manualmente.");
       return;
     }
     if (result.supplier) setSupplier(result.supplier);
@@ -328,15 +328,15 @@ export default function Entradas() {
     e.preventDefault();
     setFormError(undefined);
     if (supplier.trim().length < 2) {
-      setFormError("Indique o fornecedor.");
+      setFormError("Indica o fornecedor.");
       return;
     }
     if (!invoiceNo.trim()) {
-      setFormError("Indique o nº da fatura.");
+      setFormError("Indica o nº da fatura.");
       return;
     }
     if (!restaurantId) {
-      setFormError("Restaurante não carregado. Recarregue a página.");
+      setFormError("Restaurante não carregado. Recarrega a página.");
       return;
     }
     // Item 3b (06b, iteração 3): o número de fatura é único por fornecedor e
@@ -357,7 +357,7 @@ export default function Entradas() {
     setCheckingDuplicate(false);
     if (dupError) {
       setFormError(
-        "Não foi possível verificar se a fatura já está registada (erro de rede). Não se gravou nada; tente de novo.",
+        "Não foi possível verificar se a fatura já está registada (erro de rede). Não se gravou nada; tenta de novo.",
       );
       return;
     }
@@ -397,7 +397,7 @@ export default function Entradas() {
         const art = articleById.get(l.purchaseItemId);
         const packsNum = Number(l.packs.replace(",", "."));
         if (!art || !Number.isFinite(packsNum) || packsNum <= 0) {
-          setFormError("Indique o nº de embalagens (> 0).");
+          setFormError("Indica o nº de embalagens (> 0).");
           return;
         }
         const qty = packEntryQty(packsNum, art.pack_qty, art.pack_unit, ing.unit, ing.unit_weight_g);
@@ -504,7 +504,7 @@ export default function Entradas() {
       {!loading && ingredients.length === 0 && (
         <Card>
           <CardContent className="py-12 text-center text-sm text-muted-foreground">
-            A despensa ainda não tem ingredientes. Crie o catálogo nas Definições
+            A despensa ainda não tem ingredientes. Cria o catálogo nas Definições
             antes de registar entradas.
           </CardContent>
         </Card>
@@ -769,7 +769,7 @@ export default function Entradas() {
                       : "Registar entrada"}
                 </Button>
                 <p className="text-xs text-muted-foreground">
-                  Validade estimada por categoria: o rótulo prevalece. Ajuste a
+                  Validade estimada por categoria: o rótulo prevalece. Ajusta a
                   data se o produto indicar outra.
                 </p>
               </form>
@@ -927,7 +927,7 @@ function LineArticleControls({
   function submitCreate() {
     const qtyNum = Number(packQty.replace(",", "."));
     if (!Number.isFinite(qtyNum) || qtyNum <= 0) {
-      toast.error("Indique o conteúdo da embalagem (> 0).");
+      toast.error("Indica o conteúdo da embalagem (> 0).");
       return;
     }
     if (packEntryQty(1, qtyNum, packUnit, ing.unit, ing.unit_weight_g) == null) {
@@ -986,7 +986,7 @@ function LineArticleControls({
       </div>
 
       {line.articleSuggested && line.purchaseItemId && (
-        <p className="text-xs text-muted-foreground">Artigo existente sugerido; confirme.</p>
+        <p className="text-xs text-muted-foreground">Artigo existente sugerido; confirma.</p>
       )}
 
       {showCreate && (
@@ -1073,7 +1073,7 @@ function LineArticleControls({
                 = {formatQty(previewQty)} {ing.unit}
               </>
             ) : (
-              "indique as embalagens"
+              "indica as embalagens"
             )}
             {previewCost != null && (
               <>
@@ -1083,7 +1083,7 @@ function LineArticleControls({
             )}
             {line.packsFlagged && (
               <span className="block font-medium text-[hsl(var(--status-pending-fg))]">
-                Confirme o nº de embalagens a partir da quantidade da fatura.
+                Confirma o nº de embalagens a partir da quantidade da fatura.
               </span>
             )}
           </p>
@@ -1141,7 +1141,7 @@ function CreateIngredientInline({
 
   function submit() {
     if (name.trim().length < 2) {
-      toast.error("Indique o nome do ingrediente.");
+      toast.error("Indica o nome do ingrediente.");
       return;
     }
     createIngredient.mutate(

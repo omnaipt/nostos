@@ -139,18 +139,18 @@ Deno.serve(async (req: Request) => {
   const html = `
     <div style="font-family: system-ui, sans-serif; color: #1a1a1a; line-height: 1.5;">
       <p>Olá,</p>
-      <p style="font-weight:600;">Foi convidado para gerir ${escapeHtml(restaurantName)} no nostos.</p>
-      <p>O seu perfil é <strong>${escapeHtml(roleLabel)}</strong>, o que lhe dá ${escapeHtml(scope)}.</p>
+      <p style="font-weight:600;">Foste convidado para gerir ${escapeHtml(restaurantName)} no nostos.</p>
+      <p>O teu perfil é <strong>${escapeHtml(roleLabel)}</strong>, o que te dá ${escapeHtml(scope)}.</p>
       <p>
         <a href="${escapeHtml(loginUrl)}" style="display:inline-block;padding:10px 18px;border-radius:6px;background:${ACCENT};color:#ffffff;text-decoration:none;font-weight:600;">Criar a minha conta</a>
       </p>
       <p style="font-size:14px;">
-        Use o endereço <strong>${escapeHtml(payload.email)}</strong> e escolha uma
-        palavra-passe. O acesso fica activo de imediato. Se já tiver conta no
+        Usa o endereço <strong>${escapeHtml(payload.email)}</strong> e escolhe uma
+        palavra-passe. O acesso fica ativo de imediato. Se já tiveres conta no
         nostos, basta entrar com ela.
       </p>
       <p style="color:#6b6b6b;font-size:13px;">
-        Se não estava à espera deste convite, ignore esta mensagem.
+        Se não estavas à espera deste convite, ignora esta mensagem.
       </p>
       <p style="white-space: pre-line;">Até já,\n${escapeHtml(restaurantName)}</p>
     </div>`;

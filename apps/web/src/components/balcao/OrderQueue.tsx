@@ -59,7 +59,7 @@ export function OrderQueue({ restaurant }: { restaurant: Restaurant }) {
             // O balcão tem de saber se o cliente foi mesmo avisado: senão fica
             // à espera de alguém que não sabe que a encomenda está pronta.
             if (!enviado) {
-              toast.warning("A encomenda ficou pronta, mas o aviso ao cliente não saiu. Ligue-lhe.");
+              toast.warning("A encomenda ficou pronta, mas o aviso ao cliente não saiu. Liga-lhe.");
             }
           }
         },

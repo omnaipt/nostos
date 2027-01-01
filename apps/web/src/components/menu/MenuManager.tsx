@@ -50,7 +50,7 @@ export interface SheetSummary {
 // segue a ordem de criação); multilingue/foto/IA são iteração futura.
 
 function errMsg(e: unknown): string {
-  return e instanceof Error ? e.message : "Não foi possível guardar. Tente novamente.";
+  return e instanceof Error ? e.message : "Não foi possível guardar. Tenta novamente.";
 }
 
 interface ItemDraft {
@@ -854,7 +854,7 @@ export function MenuManager({
     <div className="space-y-3">
       {categories.length === 0 && (
         <p className="rounded-md border border-dashed border-input p-4 text-sm text-muted-foreground">
-          Ainda não há menu. Crie a primeira categoria (ex.: Entradas, Pratos, Sobremesas).
+          Ainda não há menu. Cria a primeira categoria (ex.: Entradas, Pratos, Sobremesas).
         </p>
       )}
 

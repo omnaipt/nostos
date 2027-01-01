@@ -196,7 +196,7 @@ export default function Balcao() {
           {availability.isError && (
             <Card>
               <CardContent className="py-10 text-center text-sm text-muted-foreground">
-                Não foi possível carregar as reservas. Tente novamente.
+                Não foi possível carregar as reservas. Tenta novamente.
               </CardContent>
             </Card>
           )}
@@ -204,7 +204,7 @@ export default function Balcao() {
           {!availability.isError && reservations.length === 0 && (
             <Card>
               <CardContent className="py-12 text-center text-sm text-muted-foreground">
-                Ainda sem reservas neste turno. Use <strong>Nova reserva</strong> para registar
+                Ainda sem reservas neste turno. Usa <strong>Nova reserva</strong> para registar
                 quem chega ou telefona.
               </CardContent>
             </Card>

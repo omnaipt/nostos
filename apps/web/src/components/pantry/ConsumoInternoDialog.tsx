@@ -142,11 +142,11 @@ function DishForm({ restaurantId, onDone }: { restaurantId: string; onDone: () =
   function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!menuItemId) {
-      toast.error("Escolha um prato.");
+      toast.error("Escolhe um prato.");
       return;
     }
     if (!Number.isFinite(portionsNum) || portionsNum <= 0) {
-      toast.error("Indique quantas doses, maior que zero.");
+      toast.error("Indica quantas doses, maior que zero.");
       return;
     }
     register.mutate(
@@ -186,7 +186,7 @@ function DishForm({ restaurantId, onDone }: { restaurantId: string; onDone: () =
         </Select>
         {itemsWithSheet.length === 0 && !itemsQuery.isLoading && (
           <p className="text-xs text-muted-foreground">
-            Nenhum prato tem ficha técnica ainda. Crie a ficha na Ementa.
+            Nenhum prato tem ficha técnica ainda. Cria a ficha na Ementa.
           </p>
         )}
       </div>
@@ -310,12 +310,12 @@ function IngredientForm({ restaurantId, onDone }: { restaurantId: string; onDone
   function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!ingredient) {
-      toast.error("Escolha um ingrediente.");
+      toast.error("Escolhe um ingrediente.");
       return;
     }
     const n = Number(qty.trim().replace(",", "."));
     if (!Number.isFinite(n) || n <= 0) {
-      toast.error("Indique uma quantidade maior que zero.");
+      toast.error("Indica uma quantidade maior que zero.");
       return;
     }
     create.mutate(

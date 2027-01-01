@@ -297,7 +297,7 @@ export function lineBlockReason(args: {
   if (args.hasArticle) return null;
   if (args.invoiceUnit == null) return null; // sem unidade lida: a entrada directa decide
   if (unitFactor(args.invoiceUnit, args.ingredientUnit, args.ingredientUnitWeightG) == null) {
-    return `Escolha ou crie o artigo, ou indique a quantidade em ${unitNamePlural(args.ingredientUnit)}.`;
+    return `Escolhe ou cria o artigo, ou indica a quantidade em ${unitNamePlural(args.ingredientUnit)}.`;
   }
   return null;
 }
@@ -417,7 +417,7 @@ export function unconvertibleFormatMessage(ingredientUnit: string): string {
       : fam === "vol"
         ? "mililitros ou litros"
         : "unidades";
-  return `Este ingrediente conta-se em ${unitNamePlural(ingredientUnit)}. Use um conteúdo em ${possible}, ou preencha o peso médio do ingrediente.`;
+  return `Este ingrediente conta-se em ${unitNamePlural(ingredientUnit)}. Usa um conteúdo em ${possible}, ou preenche o peso médio do ingrediente.`;
 }
 
 export interface AliasEntryProposal {

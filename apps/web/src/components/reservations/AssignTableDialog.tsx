@@ -33,7 +33,7 @@ export function AssignTableDialog({ open, onOpenChange, reservation, freeTables,
 
   function submit() {
     if (!tableId) {
-      setError("Escolha uma mesa.");
+      setError("Escolhe uma mesa.");
       return;
     }
     onAssign(reservation!.id, tableId);

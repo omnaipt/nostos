@@ -150,7 +150,7 @@ export default function Haccp() {
         <Card>
           <CardContent className="space-y-3 py-10 text-center">
             <p className="text-sm text-muted-foreground">
-              Ainda não há pontos de controlo. Comece por declarar os equipamentos
+              Ainda não há pontos de controlo. Começa por declarar os equipamentos
               de frio e de quente.
             </p>
             {role === "owner" || role === "gestor" ? (
@@ -158,7 +158,7 @@ export default function Haccp() {
                 Declarar pontos de controlo
               </Link>
             ) : (
-              <p className="text-sm text-muted-foreground">Peça ao gerente para os configurar.</p>
+              <p className="text-sm text-muted-foreground">Pede ao gerente para os configurar.</p>
             )}
           </CardContent>
         </Card>
@@ -196,8 +196,8 @@ export default function Haccp() {
 // Cartão de arranque (item 5): três passos, sem promessas de conformidade (NG7).
 function StartCard() {
   const steps = [
-    "Registar no turno: toque em HACCP no turno em curso e registe as temperaturas.",
-    "Corrigir desvios: quando um valor sai dos limites, registe a ação corretiva.",
+    "Registar no turno: toca em HACCP no turno em curso e regista as temperaturas.",
+    "Corrigir desvios: quando um valor sai dos limites, regista a ação corretiva.",
     "Gerar dossiê: no fim do período, gere o dossiê para a inspeção.",
   ];
   return (
@@ -265,7 +265,7 @@ function BurstNote({
             </ul>
           )}
           <p className="text-xs text-muted-foreground">
-            Registos em bloco são o que a ASAE identifica como preenchimento retroativo. Registe no
+            Registos em bloco são o que a ASAE identifica como preenchimento retroativo. Regista no
             momento da verificação.
           </p>
         </div>

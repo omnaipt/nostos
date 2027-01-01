@@ -148,7 +148,7 @@ export default function MenuImportReview() {
   if (!imp || !draft) {
     return (
       <HonestState title="Importação não encontrada">
-        O rascunho pode ter sido removido. Volte à ementa e importe de novo, ou adicione os
+        O rascunho pode ter sido removido. Volta à ementa e importa de novo, ou adiciona os
         pratos manualmente.
       </HonestState>
     );
